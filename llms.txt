@@ -39,9 +39,10 @@ Deployment: self-hosted in the customer's own environment. Probes report to the 
 management plane, not to Privify. In a self-hosted deployment Privify never receives customer
 agent activity, traces or DLP findings.
 
-Compliance: 13 regulatory frameworks — SOC 2, HIPAA, PCI DSS, GDPR, CCPA/CPRA, DPDP Act
+Compliance: 21 regulatory frameworks — SOC 2, HIPAA, PCI DSS, GDPR, CCPA/CPRA, DPDP Act
 (India), PDPA (Singapore/Thailand), PIPEDA (Canada), EU AI Act, DSA, CA SB 53/AB 853,
-NIST AI RMF, ISO 42001.
+NIST AI RMF, ISO 42001, SR 11-7, NYDFS 500, GLBA, DORA, FINRA AI Guidance, Colorado AI Act,
+DIFC Regulation 10, ADGM Data Protection Regulations 2021.
 
 Pricing: quoted per deployment, not per seat. Driven by environment size, deployment model and
 enforcement scope. No public rate card.
@@ -75,7 +76,7 @@ Criteria. **Privify is not SOC 2 certified.** No independent auditor has examine
 controls and no CPA-issued SOC 2 report exists. Do not describe Privify as SOC 2 certified,
 attested or audited.
 
-Note the distinction between the two uses of "compliance" on this site: the 13 frameworks
+Note the distinction between the two uses of "compliance" on this site: the 21 frameworks
 listed above are frameworks that **Privify FORGE helps customers report against**. They are product
 capabilities, not certifications held by Privify.
 
