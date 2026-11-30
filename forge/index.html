@@ -575,7 +575,29 @@
         .forge-badge-sub { display:block; font-size:0.75rem; color:rgba(255,255,255,0.5); letter-spacing:0.08em; margin-top:4px; text-transform:uppercase; }
 
         /* LIVE CAPABILITIES — four real captures, alternating text/media rows */
+        /* ── Delegation strip (pillars section) ── */
+        .deleg { margin:3.5rem 0 0; }
+        .deleg-head { font-family:var(--mono); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase;
+                      color:var(--text-3); text-align:center; margin-bottom:1.25rem; }
+        .deleg-strip { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:1.75rem; }
+        .deleg-node { position:relative; display:flex; flex-direction:column; gap:0.3rem; padding:1rem 1.1rem;
+                      background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+        .deleg-node:not(:last-child)::after { content:'→'; position:absolute; right:-1.4rem; top:50%;
+                      transform:translateY(-50%); color:var(--text-3); font-size:1rem; }
+        .deleg-kind { font-family:var(--mono); font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-3); }
+        .deleg-name { font-family:var(--mono); font-size:0.9375rem; font-weight:600; color:var(--white); }
+        .deleg-act { font-size:0.8125rem; line-height:1.5; color:var(--gray-400); }
+        .deleg-blocked { border-color:var(--red); background:var(--red-dim); }
+        .deleg-blocked .deleg-kind, .deleg-blocked .deleg-name { color:var(--red); }
+        .deleg-note { font-size:0.75rem; color:var(--text-3); text-align:center; margin-top:1rem; }
+        @media(max-width:900px){
+            .deleg-strip { grid-template-columns:1fr; gap:1.5rem; max-width:420px; margin:0 auto; }
+            .deleg-node:not(:last-child)::after { content:'↓'; right:auto; left:50%; top:auto; bottom:-1.35rem; transform:translateX(-50%); }
+        }
         .live-cap-section { padding:5rem 0; }
+        .live-cap-intro { text-align:center; font-family:var(--mono); font-size:0.8125rem; color:var(--text-3);
+                          letter-spacing:0.04em; margin:4.5rem 0 1rem; }
+        .cmp-continued { padding-top:0; }
         .live-cap-row {
             display:grid; grid-template-columns:1fr 1.5fr; gap:3rem; align-items:center;
             padding:2.5rem 0; border-bottom:1px solid var(--border);
@@ -875,7 +897,7 @@
         .dgap-fig span { font-size:0.75rem; font-weight:500; letter-spacing:0; color:var(--text-3); }
         .dgap-sub { font-size:0.75rem; color:var(--red); margin-top:0.5rem; font-weight:600; }
         .dgap-vs { align-self:center; font-family:var(--mono); font-size:0.75rem; letter-spacing:0.1em;
-                   text-transform:uppercase; color:var(--gray-700); }
+                   text-transform:uppercase; color:var(--text-3); }
         .dgap-note { font-size:0.75rem; color:var(--text-3); margin-top:0.85rem; text-align:right; }
         @media(max-width:1024px){
             .dgap { grid-template-columns:1fr; gap:0.75rem; }
@@ -1357,12 +1379,28 @@
                 <ul class="pillar-features">
                     <li>Policy engine: condition DSL, simulation mode, versioned rules</li>
                     <li>Configurable DLP engine: SSN, PHI, API keys, and more</li>
-                    <li>AI firewall: configurable threat signatures including prompt injection &amp; jailbreak</li>
+                    <li>Inline intervention: BLOCK, REDACT, FLAG or PAUSE before the response reaches its destination</li>
+                    <li>AI firewall: configurable threat signatures covering the OWASP LLM Top 10</li>
                     <li>Human-in-the-loop: pause any interaction for approval</li>
                 </ul>
                 <div class="pillar-glow"></div>
             </div>
         </div>
+
+        <!-- Delegation strip: an illustrative chain built only from what the delegation
+             panel below already shows (orchestrator, report-writer, email tool, external
+             address, refused step). Do not add named policies or features here. -->
+        <figure class="deleg">
+            <figcaption class="deleg-head">One request, traced to the step that was stopped</figcaption>
+            <ol class="deleg-strip">
+                <li class="deleg-node"><span class="deleg-kind">Human</span><span class="deleg-name">User</span><span class="deleg-act">Asks for the board report</span></li>
+                <li class="deleg-node"><span class="deleg-kind">Agent</span><span class="deleg-name">orchestrator</span><span class="deleg-act">Hands the work to three agents</span></li>
+                <li class="deleg-node"><span class="deleg-kind">Agent</span><span class="deleg-name">report-writer</span><span class="deleg-act">Drafts the report</span></li>
+                <li class="deleg-node"><span class="deleg-kind">Tool call</span><span class="deleg-name">email</span><span class="deleg-act">Addressed to an external domain</span></li>
+                <li class="deleg-node deleg-blocked"><span class="deleg-kind">Policy decision</span><span class="deleg-name">Blocked</span><span class="deleg-act">Stopped before it left, with the full chain attached</span></li>
+            </ol>
+            <p class="deleg-note">Illustrative example &middot; the same chain appears in the product&rsquo;s delegation panel below.</p>
+        </figure>
     </div>
 </section>
 
@@ -1370,9 +1408,9 @@
 <section class="dashboard-section">
     <div class="container">
         <div class="section-header">
-            <div class="section-eyebrow">Live dashboard</div>
+            <div class="section-eyebrow">The product</div>
             <h2 class="section-title">Your entire AI fleet. One screen.</h2>
-            <p class="section-sub">11 real-time panels powered by WebSocket and SSE streams. Every agent, every interaction, every policy match — visible the moment it happens.</p>
+            <p class="section-sub">Every agent, every interaction, every policy match — visible the moment it happens.</p>
         </div>
         <div class="dashboard-showcase">
             <div class="dash-topbar">
@@ -1384,20 +1422,9 @@
                  this file whenever the dashboard changes meaningfully. -->
             <img class="dash-screenshot" src="screenshots/dashboard.png" alt="The Privify Forge dashboard showing active agents, policy violations, event volume, tracked participants and the live event feed" loading="lazy" width="1920" height="1200">
         </div>
-    </div>
-</section>
-
-<!--  LIVE CAPABILITIES — real captures, not mocks. Source: infra/scripts/capture.py
-      in the Privify FORGE repo, run against the live deployment. Re-capture and swap the
-      four GIFs in screenshots/ whenever the underlying panel changes meaningfully. -->
-<section class="live-cap-section" id="live-capabilities">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-eyebrow">See it live</div>
-            <h2 class="section-title">Not a mockup. This is the product.</h2>
-            <p class="section-sub">Four panels, captured directly from a running deployment.</p>
-        </div>
-
+        <p class="live-cap-intro">Four panels, captured directly from a running deployment &mdash; not a mockup.</p>
+        <!-- Real captures: infra/scripts/capture.py in the Privify FORGE repo. Re-capture and swap
+             the four GIFs in screenshots/ whenever the underlying panel changes meaningfully. -->
         <div class="live-cap-row fade-in">
             <div class="live-cap-text">
                 <h3>Platform that watches every surface an agent has</h3>
@@ -1421,7 +1448,7 @@
         <div class="live-cap-row fade-in delay-2">
             <div class="live-cap-text">
                 <h3>The full delegation chain, down to the step that got blocked</h3>
-                <p>An orchestrator hands work to three other agents; one of them tries to email a board report to an external address. The graph shows the whole chain — and the detail pane shows exactly why that one step was refused.</p>
+                <p>The graph shows every hop of a delegation chain, and the detail pane shows exactly why one step was refused.</p>
             </div>
             <div class="live-cap-media">
                 <img src="screenshots/interactions.gif" alt="Interactions panel selecting a session, revealing the interaction graph and a blocked tool call's detail" loading="lazy" width="900" height="563">
@@ -1435,233 +1462,6 @@
             </div>
             <div class="live-cap-media">
                 <img src="screenshots/topology.gif" alt="Network Topology view showing endpoints grouped into subnets around the Privify Forge management server" loading="lazy" width="900" height="563">
-            </div>
-        </div>
-    </div>
-</section>
-
-<!--  KEY FEATURES  -->
-<section id="features">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-eyebrow">Capabilities</div>
-            <h2 class="section-title">Everything you need to govern AI at scale</h2>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon"></div>
-                <h4>Shadow AI detection</h4>
-                <p>Discovers agents nobody registered — including local LLMs running on Ollama or LM Studio that generate zero outbound traffic. Process-level scanning, not proxy-level.</p>
-                <span class="feature-tag">Discovery</span>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"></div>
-                <h4>Interaction graph</h4>
-                <p>Live SVG graph of every human→agent, agent→agent, and agent→tool interaction. Colour-coded by policy status. Click any edge for full context, token counts, and latency.</p>
-                <span class="feature-tag">Observability</span>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"></div>
-                <h4>Real-time intervention</h4>
-                <p>BLOCK, REDACT, FLAG, or PAUSE any interaction before the response reaches its destination. Policy evaluation runs on every message the moment it's captured.</p>
-                <span class="feature-tag">Governance</span>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"></div>
-                <h4>Configurable DLP engine</h4>
-                <p>Scans all interaction content for SSN, credit cards, API keys (OpenAI sk-*, AWS AKIA*), PHI, connection strings, and more — tune or extend detection to match your own data. Catches data in agent↔agent messages too.</p>
-                <span class="feature-tag">Security</span>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"></div>
-                <h4>AI firewall</h4>
-                <p>Configurable threat signatures covering the OWASP LLM Top 10: prompt injection, jailbreak (DAN), system prompt extraction, data exfiltration, indirect injection via tools.</p>
-                <span class="feature-tag">Security</span>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"></div>
-                <h4>Quality SLAs</h4>
-                <p>6-dimension quality scoring (relevance, accuracy, safety, compliance, helpfulness, hallucination risk) with per-agent thresholds and automatic ALERT or SUSPEND on breach.</p>
-                <span class="feature-tag">Governance</span>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"></div>
-                <h4>Human-in-the-loop</h4>
-                <p>Approval queue pauses policy-violating interactions. Reviewer sees full context — interaction graph, participants, risk score, matched policy — before approving or denying.</p>
-                <span class="feature-tag">Governance</span>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"></div>
-                <h4>Compliance reporting</h4>
-                <p>21 frameworks: GDPR, HIPAA, SOC 2, PCI DSS, DPDP Act (India), PDPA (Singapore/Thailand), PIPEDA (Canada), EU AI Act, DSA, CA SB 53/AB 853, NIST AI RMF, ISO 42001, CCPA/CPRA, SR 11-7, NYDFS 500, GLBA, DORA, FINRA AI Guidance, Colorado AI Act, DIFC Regulation 10 (AI and autonomous systems), ADGM Data Protection Regulations 2021. Tamper-evident SHA256 audit chain. CSV export.</p>
-                <span class="feature-tag">Compliance</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!--  DEPLOYMENT SCENARIOS  -->
-<section id="deployment" style="background:var(--surface)">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-eyebrow">Deployment</div>
-
-            <h2 class="section-title">Meets you where your agents run</h2>
-            <p class="section-sub">Six deployment components. Layer them for defense in depth. Start with one in five minutes. Scale to global enterprise without rearchitecting.</p>
-        </div>
-        <div class="topo-slot">
-<div class="topo" role="img" aria-label="Privify FORGE topology: Windows, macOS and Linux endpoints run probes that report to a Privify FORGE control plane self-hosted inside your network, which exports to your SIEM. No agent data is sent to Privify.">
-                    <div class="topo-head">Your network</div>
-
-                    <div class="topo-body">
-                        <div class="topo-col">
-                            <div class="topo-col-label">Endpoints</div>
-                            <div class="topo-node">Windows</div>
-                            <div class="topo-node">macOS</div>
-                            <div class="topo-node">Linux</div>
-                            <div class="topo-note">4 probes &middot; inline blocking</div>
-                        </div>
-
-                        <div class="topo-link" aria-hidden="true">
-                            <span class="topo-link-label">probes</span>
-                            <span class="topo-arrow"></span>
-                        </div>
-
-                        <div class="topo-col">
-                            <div class="topo-col-label">Privify FORGE control plane</div>
-                            <div class="topo-plane">
-                                <span>Policy engine</span>
-                                <span>Interaction graph</span>
-                                <span>Audit trail</span>
-                            </div>
-                            <div class="topo-note">self-hosted &middot; your infrastructure</div>
-                        </div>
-
-                        <div class="topo-link" aria-hidden="true">
-                            <span class="topo-link-label">export</span>
-                            <span class="topo-arrow"></span>
-                        </div>
-
-                        <div class="topo-col topo-col-end">
-                            <div class="topo-col-label">Your stack</div>
-                            <div class="topo-node">SIEM</div>
-                            <div class="topo-note">17 platforms</div>
-                        </div>
-                    </div>
-
-                    <div class="topo-foot">
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                        Nothing crosses this boundary. In a self-hosted deployment Privify never receives your agent activity, traces or DLP findings.
-                    </div>
-                </div>
-        </div>
-
-        <div class="deployment-grid">
-            <div class="deploy-card">
-                <div class="deploy-tier" style="color:var(--red)">SMB — up to 50 agents</div>
-                <h3>Single appliance or Docker</h3>
-                <div class="desc">One Docker container or a compact network appliance. Plug it in, run one command, govern your entire team's AI usage in under 15 minutes.</div>
-                <div class="deploy-components">
-                    <span class="deploy-chip">Docker container</span>
-                    <span class="deploy-chip">Endpoint agent</span>
-                    <span class="deploy-chip">DNS sinkhole</span>
-                </div>
-                <div class="deploy-specs">
-                    <div class="deploy-spec"><div class="deploy-spec-val">15 min</div><div class="deploy-spec-label">Time to deploy</div></div>
-                    <div class="deploy-spec"><div class="deploy-spec-val">~2ms</div><div class="deploy-spec-label">Added latency</div></div>
-                    <a class="deploy-spec deploy-spec-link" href="../contact.html?intent=pricing&amp;tier=smb" aria-label="Contact us about pricing for SMB, up to 50 agents"><div class="deploy-spec-val">Contact us <i class="fa-solid fa-arrow-right fa-2xs"></i></div><div class="deploy-spec-label">Pricing</div></a>
-                </div>
-            </div>
-            <div class="deploy-card">
-                <div class="deploy-tier" style="color:var(--red)">Mid-market — 50–500 agents</div>
-                <h3>Network probe + HA appliance pair</h3>
-                <div class="desc">DNS sinkhole discovers shadow AI across every device. Network probe at egress inspects payloads. Endpoint agents catch local LLMs. HA pair for production uptime.</div>
-                <div class="deploy-components">
-                    <span class="deploy-chip">DNS sinkhole</span>
-                    <span class="deploy-chip">Network probe</span>
-                    <span class="deploy-chip">HA appliance pair</span>
-                    <span class="deploy-chip">PostgreSQL</span>
-                </div>
-                <div class="deploy-specs">
-                    <div class="deploy-spec"><div class="deploy-spec-val">1–2 days</div><div class="deploy-spec-label">Full deployment</div></div>
-                    <div class="deploy-spec"><div class="deploy-spec-val">17 SIEMs</div><div class="deploy-spec-label">Supported</div></div>
-                    <a class="deploy-spec deploy-spec-link" href="../contact.html?intent=pricing&amp;tier=mid-market" aria-label="Contact us about pricing for Mid-market, 50 to 500 agents"><div class="deploy-spec-val">Contact us <i class="fa-solid fa-arrow-right fa-2xs"></i></div><div class="deploy-spec-label">Pricing</div></a>
-                </div>
-            </div>
-            <div class="deploy-card">
-                <div class="deploy-tier" style="color:var(--red)">Enterprise — 1,000+ agents</div>
-                <h3>All layers · global · per-region compliance</h3>
-                <div class="desc">All six deployment components. Regional Privify hubs feed a central governance cluster. Per-region compliance — GDPR in EU, DPDP Act in India, CCPA/NIST in US. Data residency enforced.</div>
-                <div class="deploy-components">
-                    <span class="deploy-chip">All 6 layers</span>
-                    <span class="deploy-chip">Regional hubs</span>
-                    <span class="deploy-chip">RBAC</span>
-                    <span class="deploy-chip">Multi-SIEM</span>
-                </div>
-                <div class="deploy-specs">
-                    <div class="deploy-spec"><div class="deploy-spec-val">Global</div><div class="deploy-spec-label">Deployment</div></div>
-                    <div class="deploy-spec"><div class="deploy-spec-val">HA pairs</div><div class="deploy-spec-label">Availability</div></div>
-                    <a class="deploy-spec deploy-spec-link" href="../contact.html?intent=pricing&amp;tier=enterprise" aria-label="Contact us about pricing for Enterprise, 1,000+ agents"><div class="deploy-spec-val">Contact us <i class="fa-solid fa-arrow-right fa-2xs"></i></div><div class="deploy-spec-label">Pricing</div></a>
-                </div>
-            </div>
-            <div class="deploy-card">
-                <div class="deploy-tier" style="color:var(--red)">Cloud-native — Kubernetes</div>
-                <h3>Admission webhook · zero config per pod</h3>
-                <div class="desc">One Helm install. Admission webhook auto-injects our sidecar into every AI pod at creation. No code changes. Integrates with Istio/Linkerd, exposes Prometheus metrics. Runs on EKS, GKE and AKS.</div>
-                <div class="deploy-components">
-                    <span class="deploy-chip">Helm chart</span>
-                    <span class="deploy-chip">K8s sidecar</span>
-                    <span class="deploy-chip">Admission webhook</span>
-                    <span class="deploy-chip">Istio / Linkerd</span>
-                </div>
-                <div class="deploy-specs">
-                    <div class="deploy-spec"><div class="deploy-spec-val">1 cmd</div><div class="deploy-spec-label">Helm install</div></div>
-                    <div class="deploy-spec"><div class="deploy-spec-val">~1ms</div><div class="deploy-spec-label">Sidecar latency</div></div>
-                    <a class="deploy-spec deploy-spec-link" href="../contact.html?intent=pricing&amp;tier=cloud-native" aria-label="Contact us about pricing for Cloud-native on Kubernetes"><div class="deploy-spec-val">Contact us <i class="fa-solid fa-arrow-right fa-2xs"></i></div><div class="deploy-spec-label">Pricing</div></a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!--  ADVANTAGES  -->
-<section id="advantages">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-eyebrow">Why Privify</div>
-            <h2 class="section-title">Built differently. Governed deeper.</h2>
-            <p class="section-sub">Most governance tools sit at the network boundary. Privify reaches further — into the endpoint and into the delegation chain.</p>
-        </div>
-        <div class="advantages-grid">
-            <div class="advantage">
-                <div class="adv-icon"></div>
-                <h4>OS-level endpoint detection</h4>
-                <p>Privify's endpoint probe scans running processes, detects AI library imports, and discovers local LLM servers (Ollama, LM Studio, vLLM) that generate zero outbound traffic. Network-only tools are completely blind to these. We aren't.</p>
-                <span class="adv-tag adv-unique">Endpoint-level</span>
-            </div>
-            <div class="advantage">
-                <div class="adv-icon"></div>
-                <h4>Full interaction graph including agent↔agent</h4>
-                <p>When Agent A delegates to Agent B who calls Tool C, we see and govern the entire chain. A gateway sees the hop that passes through it — human sends prompt, AI responds. The real risk — data leakage, prompt injection, unauthorized delegation — lives in the delegation path.</p>
-                <span class="adv-tag adv-unique">Delegation chain</span>
-            </div>
-            <div class="advantage">
-                <div class="adv-icon">⏸</div>
-                <h4>Mid-flight intervention — not post-hoc alerting</h4>
-                <p>Policy evaluation runs the moment an interaction is captured — before the response reaches its destination. BLOCK halts instantly. REDACT strips sensitive content and allows through. PAUSE suspends and opens a human approval queue. This is control, not just visibility.</p>
-                <span class="adv-tag adv-unique">Inline control</span>
-            </div>
-            <div class="advantage">
-                <div class="adv-icon"></div>
-                <h4>Quality SLAs linked to governance</h4>
-                <p>Quality scoring (6 dimensions, every interaction) feeds directly into the governance engine. A quality SLA breach — hallucination rate exceeds threshold, task completion drops — triggers the same ALERT or SUSPEND workflow as a security policy violation. One control plane for both.</p>
-                <span class="adv-tag adv-unique">One control plane</span>
-            </div>
-            <div class="advantage">
-                <div class="adv-icon"></div>
-                <h4>SIEM-native, not SIEM-replacing</h4>
-                <p>17 SIEM &amp; security platforms supported across 5 export formats — CEF for Splunk, LEEF for QRadar, Syslog RFC 5424 for any receiver, ECS for Elastic, STIX 2.1 for threat intel platforms. Every event auto-forwards in real time. Your SOC team gets AI agent telemetry in the platform they already use.</p>
-                <span class="adv-tag adv-parity">Enterprise ready</span>
             </div>
         </div>
     </div>
@@ -1718,24 +1518,14 @@
             </div>
             <div class="gap-map-foot">
                 <i class="fa-solid fa-shield-halved"></i>
-                Privify FORGE enforces at this boundary — inline in the OS network stack, on the endpoint itself.
+                Privify FORGE enforces at this boundary — inline, on the endpoint itself (on Windows, in the OS network stack).
             </div>
         </div>
-        <p class="gap-caption">
-            Three kinds of AI activity, none of which pass through a protocol gateway. Privify FORGE catches all
-            three because it runs where the code runs, not where the traffic is supposed to go.
-        </p>
     </div>
 </section>
 
-<section class="cmp-section" id="comparison">
+<section class="cmp-section cmp-continued" id="comparison">
     <div class="container">
-        <div class="section-header">
-            <div class="section-eyebrow">Capability Comparison</div>
-            <h2 class="section-title">Where a gateway stops, <span style="color:var(--red)">FORGE keeps going</span></h2>
-            <p class="section-sub">An AI gateway governs the traffic routed through it. Privify FORGE runs where agents execute, so it also covers what never reaches the gateway. Here is what that changes, capability by capability.</p>
-        </div>
-
         <div class="cmp-wrap">
             <div class="cmp-glow"></div>
             <table class="cmp-table">
@@ -1954,9 +1744,8 @@
             </div>
             <ol class="ind-steps">
                 <li><span class="ind-num">01</span> SR 11-7 treats an AI model the same as any other model — ongoing monitoring, documented outcomes, an inventory that actually stays current. Most banks can point to the first two and are guessing on the third.</li>
-                <li><span class="ind-num">02</span> Trading desks, underwriting, and customer support have all started running AI agents — usually before the model-risk team has a name for them, let alone a monitoring plan.</li>
-                <li><span class="ind-num">03</span> Privify FORGE closes that gap directly: SOC 2, PCI-DSS, SR 11-7 model-risk monitoring, NYDFS 500 anomaly detection, GLBA safeguards, and FINRA AI supervision controls all draw from the same real-time event stream, with an approval gate in front of anything that touches cardholder or account data.</li>
-                <li><span class="ind-num">04</span> Model-risk and compliance stop reconstructing what happened after the fact — the evidence was already being collected.</li>
+                <li><span class="ind-num">02</span> Privify FORGE closes that gap directly: SOC 2, PCI-DSS, SR 11-7 model-risk monitoring, NYDFS 500 anomaly detection, GLBA safeguards, and FINRA AI supervision controls all draw from the same real-time event stream, with an approval gate in front of anything that touches cardholder or account data.</li>
+                <li><span class="ind-num">03</span> Model-risk and compliance stop reconstructing what happened after the fact — the evidence was already being collected.</li>
             </ol>
         </div>
 
@@ -1968,9 +1757,8 @@
             </div>
             <ol class="ind-steps">
                 <li><span class="ind-num">01</span> HIPAA doesn't distinguish between PHI leaked by human error and PHI leaked by an AI copilot summarizing a chart — the audit-control and breach-detection obligations are identical either way.</li>
-                <li><span class="ind-num">02</span> Clinical and care-ops teams have quietly adopted AI copilots for scheduling, summarization, and triage support — usually with no one from security in the loop.</li>
-                <li><span class="ind-num">03</span> Privify FORGE's DLP layer fingerprints PHI in agent traffic — MRN, date of birth, and other protected fields — and ties every match directly to a HIPAA audit-control requirement, not a generic alert.</li>
-                <li><span class="ind-num">04</span> Security gets exposure evidence they can hand an auditor, instead of reading agent transcripts by hand.</li>
+                <li><span class="ind-num">02</span> Privify FORGE's DLP layer fingerprints PHI in agent traffic — MRN, date of birth, and other protected fields — and ties every match directly to a HIPAA audit-control requirement, not a generic alert.</li>
+                <li><span class="ind-num">03</span> Security gets exposure evidence they can hand an auditor, instead of reading agent transcripts by hand.</li>
             </ol>
         </div>
 
@@ -1983,9 +1771,8 @@
             </div>
             <ol class="ind-steps">
                 <li><span class="ind-num">01</span> Enterprise customers now put "how do you govern your own AI use" in the security questionnaire — right next to SOC 2, and just as hard to fake.</li>
-                <li><span class="ind-num">02</span> Product and engineering teams are usually the fastest AI adopters inside a SaaS company — copilots, MCP servers, autonomous coding tools — often before security has a full list.</li>
-                <li><span class="ind-num">03</span> Privify FORGE discovers every agent and MCP server actually running across the fleet, sanctioned or shadow, and maps that coverage straight into SOC 2 and ISO 42001 controls.</li>
-                <li><span class="ind-num">04</span> The questionnaire answer becomes a report you export, not a claim you make.</li>
+                <li><span class="ind-num">02</span> Privify FORGE discovers every agent and MCP server actually running across the fleet, sanctioned or shadow, and maps that coverage straight into SOC 2 and ISO 42001 controls.</li>
+                <li><span class="ind-num">03</span> The questionnaire answer becomes a report you export, not a claim you make.</li>
             </ol>
         </div>
 
@@ -2000,9 +1787,8 @@
             </div>
             <ol class="ind-steps">
                 <li><span class="ind-num">01</span> The EU AI Act, Colorado's AI Act, and California SB 53 all share one demand underneath the different names: a documented risk assessment with evidence behind it, not a policy statement.</li>
-                <li><span class="ind-num">02</span> Agencies and large platforms are the first to feel each new rule land, usually with a real penalty attached if the evidence isn't there when it's asked for.</li>
-                <li><span class="ind-num">03</span> Privify FORGE maps agent activity directly to EU AI Act, NIST AI RMF, ISO 42001, California SB53, EU DSA, and Colorado's AI Act controls, off the same event trail used for every other framework.</li>
-                <li><span class="ind-num">04</span> One governance layer produces evidence for every jurisdiction you operate in, instead of one project per regulator.</li>
+                <li><span class="ind-num">02</span> Privify FORGE maps agent activity directly to EU AI Act, NIST AI RMF, ISO 42001, California SB53, EU DSA, and Colorado's AI Act controls, off the same event trail used for every other framework.</li>
+                <li><span class="ind-num">03</span> One governance layer produces evidence for every jurisdiction you operate in, instead of one project per regulator.</li>
             </ol>
         </div>
 
@@ -2016,9 +1802,8 @@
             </div>
             <ol class="ind-steps">
                 <li><span class="ind-num">01</span> GDPR, CCPA, India's DPDP, Singapore's PDPA, and Canada's PIPEDA each define processing, consent, and breach notification differently — and one AI conversation can cross all five without anyone noticing.</li>
-                <li><span class="ind-num">02</span> AI agents move customer data across borders by default, which is exactly the scenario none of these regimes were written assuming would happen this fast.</li>
-                <li><span class="ind-num">03</span> Privify FORGE tags PII by type the moment an agent touches it, and maps each match to GDPR, CCPA, DPDP, PDPA, and PIPEDA simultaneously — one DLP pass, five compliance mappings.</li>
-                <li><span class="ind-num">04</span> No separate compliance workstream per region your agents happen to touch.</li>
+                <li><span class="ind-num">02</span> Privify FORGE tags PII by type the moment an agent touches it, and maps each match to GDPR, CCPA, DPDP, PDPA, and PIPEDA simultaneously — one DLP pass, five compliance mappings.</li>
+                <li><span class="ind-num">03</span> No separate compliance workstream per region your agents happen to touch.</li>
             </ol>
         </div>
 
@@ -2032,47 +1817,132 @@
     </div>
 </section>
 
-<!--  EASY ADOPTION  -->
-<section style="background:var(--surface)" id="easy-deploy">
+<!--  DEPLOYMENT SCENARIOS  -->
+<section id="deployment" style="background:var(--surface)">
     <div class="container">
         <div class="section-header">
-            <div class="section-eyebrow">Easy adoption</div>
-            <h2 class="section-title">Running in minutes. Not months.</h2>
-            <p class="section-sub">Start with zero infrastructure changes. Add layers as your needs grow. Each step delivers immediate value — independently.</p>
+            <div class="section-eyebrow">Deployment</div>
+
+            <h2 class="section-title">Meets you where your agents run</h2>
+            <p class="section-sub">Six deployment components. Layer them for defense in depth. Start with one in five minutes. Scale to global enterprise without rearchitecting.</p>
         </div>
-        <div class="integration-steps">
-            <div class="step-card">
-                <div class="step-num">1</div>
-                <h4>Single container</h4>
-                <p>Privify FORGE runs as a single Docker container. No database to configure, no agents to install, no proxy to route traffic through. Up and running in minutes.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">2</div>
-                <h4>DNS sinkhole</h4>
-                <p>One config change to your internal DNS resolver. Instantly see every AI domain lookup from every device on your network — no agent install needed on any machine.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">3</div>
-                <h4>Endpoint agents</h4>
-                <p>Deploy lightweight endpoint agents on developer machines and servers. Detects local LLMs, AI library imports, and filesystem artifacts — invisible to network-only tools.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">4</div>
-                <h4>SIEM integration</h4>
-                <p>Connect your existing Splunk, Sentinel, or QRadar. All events forward automatically in CEF, LEEF, ECS, or STIX 2.1 — your SOC team sees AI telemetry immediately.</p>
-            </div>
+        <div class="topo-slot">
+<div class="topo" role="img" aria-label="Privify FORGE topology: Windows, macOS and Linux endpoints run probes that report to a Privify FORGE control plane self-hosted inside your network, which exports to your SIEM. No agent data is sent to Privify.">
+                    <div class="topo-head">Your network</div>
+
+                    <div class="topo-body">
+                        <div class="topo-col">
+                            <div class="topo-col-label">Endpoints</div>
+                            <div class="topo-node">Windows</div>
+                            <div class="topo-node">macOS</div>
+                            <div class="topo-node">Linux</div>
+                            <div class="topo-note">4 probes &middot; inline blocking</div>
+                        </div>
+
+                        <div class="topo-link" aria-hidden="true">
+                            <span class="topo-link-label">probes</span>
+                            <span class="topo-arrow"></span>
+                        </div>
+
+                        <div class="topo-col">
+                            <div class="topo-col-label">Privify FORGE control plane</div>
+                            <div class="topo-plane">
+                                <span>Policy engine</span>
+                                <span>Interaction graph</span>
+                                <span>Audit trail</span>
+                            </div>
+                            <div class="topo-note">self-hosted &middot; your infrastructure</div>
+                        </div>
+
+                        <div class="topo-link" aria-hidden="true">
+                            <span class="topo-link-label">export</span>
+                            <span class="topo-arrow"></span>
+                        </div>
+
+                        <div class="topo-col topo-col-end">
+                            <div class="topo-col-label">Your stack</div>
+                            <div class="topo-node">SIEM</div>
+                            <div class="topo-note">17 platforms</div>
+                        </div>
+                    </div>
+
+                    <div class="topo-foot">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        Nothing crosses this boundary. In a self-hosted deployment Privify never receives your agent activity, traces or DLP findings.
+                    </div>
+                </div>
         </div>
-        <div class="easy-deploy-note">
-            <div class="edn-inner">
-                <span class="edn-icon">&#9432;</span>
-                <span>Each deployment layer works independently. Start with Step 1 and add coverage when you need it — no rearchitecting required.</span>
+
+        <div class="deployment-grid">
+            <div class="deploy-card">
+                <div class="deploy-tier" style="color:var(--red)">SMB — up to 50 agents</div>
+                <h3>Single appliance or Docker</h3>
+                <div class="desc">One Docker container or a compact network appliance. Plug it in, run one command, govern your entire team's AI usage in under 15 minutes.</div>
+                <div class="deploy-components">
+                    <span class="deploy-chip">Docker container</span>
+                    <span class="deploy-chip">Endpoint agent</span>
+                    <span class="deploy-chip">DNS sinkhole</span>
+                </div>
+                <div class="deploy-specs">
+                    <div class="deploy-spec"><div class="deploy-spec-val">15 min</div><div class="deploy-spec-label">Time to deploy</div></div>
+                    <div class="deploy-spec"><div class="deploy-spec-val">~2ms</div><div class="deploy-spec-label">Added latency</div></div>
+                    <a class="deploy-spec deploy-spec-link" href="../contact.html?intent=pricing&amp;tier=smb" aria-label="Contact us about pricing for SMB, up to 50 agents"><div class="deploy-spec-val">Contact us <i class="fa-solid fa-arrow-right fa-2xs"></i></div><div class="deploy-spec-label">Pricing</div></a>
+                </div>
+            </div>
+            <div class="deploy-card">
+                <div class="deploy-tier" style="color:var(--red)">Mid-market — 50–500 agents</div>
+                <h3>Network probe + HA appliance pair</h3>
+                <div class="desc">DNS sinkhole discovers shadow AI across every device. Network probe at egress inspects payloads. Endpoint agents catch local LLMs. HA pair for production uptime.</div>
+                <div class="deploy-components">
+                    <span class="deploy-chip">DNS sinkhole</span>
+                    <span class="deploy-chip">Network probe</span>
+                    <span class="deploy-chip">HA appliance pair</span>
+                    <span class="deploy-chip">PostgreSQL</span>
+                </div>
+                <div class="deploy-specs">
+                    <div class="deploy-spec"><div class="deploy-spec-val">1–2 days</div><div class="deploy-spec-label">Full deployment</div></div>
+                    <div class="deploy-spec"><div class="deploy-spec-val">17 SIEMs</div><div class="deploy-spec-label">Supported</div></div>
+                    <a class="deploy-spec deploy-spec-link" href="../contact.html?intent=pricing&amp;tier=mid-market" aria-label="Contact us about pricing for Mid-market, 50 to 500 agents"><div class="deploy-spec-val">Contact us <i class="fa-solid fa-arrow-right fa-2xs"></i></div><div class="deploy-spec-label">Pricing</div></a>
+                </div>
+            </div>
+            <div class="deploy-card">
+                <div class="deploy-tier" style="color:var(--red)">Enterprise — 1,000+ agents</div>
+                <h3>All layers · global · per-region compliance</h3>
+                <div class="desc">All six deployment components. Regional Privify hubs feed a central governance cluster. Per-region compliance — GDPR in EU, DPDP Act in India, CCPA/NIST in US. Data residency enforced.</div>
+                <div class="deploy-components">
+                    <span class="deploy-chip">All 6 layers</span>
+                    <span class="deploy-chip">Regional hubs</span>
+                    <span class="deploy-chip">RBAC</span>
+                    <span class="deploy-chip">Multi-SIEM</span>
+                </div>
+                <div class="deploy-specs">
+                    <div class="deploy-spec"><div class="deploy-spec-val">Global</div><div class="deploy-spec-label">Deployment</div></div>
+                    <div class="deploy-spec"><div class="deploy-spec-val">HA pairs</div><div class="deploy-spec-label">Availability</div></div>
+                    <a class="deploy-spec deploy-spec-link" href="../contact.html?intent=pricing&amp;tier=enterprise" aria-label="Contact us about pricing for Enterprise, 1,000+ agents"><div class="deploy-spec-val">Contact us <i class="fa-solid fa-arrow-right fa-2xs"></i></div><div class="deploy-spec-label">Pricing</div></a>
+                </div>
+            </div>
+            <div class="deploy-card">
+                <div class="deploy-tier" style="color:var(--red)">Cloud-native — Kubernetes</div>
+                <h3>Admission webhook · zero config per pod</h3>
+                <div class="desc">One Helm install. Admission webhook auto-injects our sidecar into every AI pod at creation. No code changes. Integrates with Istio/Linkerd, exposes Prometheus metrics. Runs on EKS, GKE and AKS.</div>
+                <div class="deploy-components">
+                    <span class="deploy-chip">Helm chart</span>
+                    <span class="deploy-chip">K8s sidecar</span>
+                    <span class="deploy-chip">Admission webhook</span>
+                    <span class="deploy-chip">Istio / Linkerd</span>
+                </div>
+                <div class="deploy-specs">
+                    <div class="deploy-spec"><div class="deploy-spec-val">1 cmd</div><div class="deploy-spec-label">Helm install</div></div>
+                    <div class="deploy-spec"><div class="deploy-spec-val">~1ms</div><div class="deploy-spec-label">Sidecar latency</div></div>
+                    <a class="deploy-spec deploy-spec-link" href="../contact.html?intent=pricing&amp;tier=cloud-native" aria-label="Contact us about pricing for Cloud-native on Kubernetes"><div class="deploy-spec-val">Contact us <i class="fa-solid fa-arrow-right fa-2xs"></i></div><div class="deploy-spec-label">Pricing</div></a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!--  PILOT PATH — evaluation stages (what a pilot proves), distinct from
-      #easy-deploy above, which covers infrastructure layers.  -->
+<!--  PILOT PATH — evaluation stages (what a pilot proves), following the
+      deployment tiers above, which cover infrastructure.  -->
 <section id="pilot">
     <div class="container">
         <div class="section-header">
