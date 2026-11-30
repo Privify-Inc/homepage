@@ -976,6 +976,55 @@
         .theme-toggle .icon-moon { display: block; }
         [data-theme="light"] .theme-toggle .icon-sun  { display: block; }
         [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+        /* ── PROOF BAND (under hero) ── */
+        .proof-band { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--surface); padding:1.1rem 0; }
+        .proof-list { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+        .proof-list li { display:flex; align-items:flex-start; gap:0.6rem; font-size:0.82rem; color:var(--gray-500); line-height:1.5; }
+        .proof-list i { color:var(--red); font-size:0.8rem; margin-top:0.2rem; flex-shrink:0; }
+        .proof-list strong { display:block; color:var(--white); font-weight:650; font-size:0.86rem; }
+        @media(max-width:900px){ .proof-list{grid-template-columns:repeat(2,1fr);} }
+        @media(max-width:480px){ .proof-list{grid-template-columns:1fr;gap:0.9rem;} }
+
+        /* ── PILOT PATH (evaluation stages, not deployment layers) ── */
+        .pilot-track { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+        .pilot-phase { padding:1.75rem 1.5rem; position:relative; border-right:1px solid var(--border); display:flex; flex-direction:column; }
+        .pilot-phase:last-child { border-right:none; }
+        .pilot-phase::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--red); opacity:calc(0.25 + var(--i) * 0.25); }
+        .pilot-label { font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; color:var(--red); text-transform:uppercase; margin-bottom:0.75rem; }
+        .pilot-phase h4 { font-size:1.05rem; font-weight:700; margin-bottom:0.6rem; }
+        .pilot-phase p { font-size:0.84rem; color:var(--gray-500); line-height:1.65; flex:1; }
+        .pilot-out { margin-top:1.1rem; padding-top:0.9rem; border-top:1px dashed var(--border); font-size:0.78rem; color:var(--gray-400); line-height:1.55; }
+        .pilot-out span { font-family:var(--mono); font-size:0.66rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--gray-500); display:block; margin-bottom:0.25rem; }
+        .pilot-cta { text-align:center; margin-top:2.25rem; }
+        @media(max-width:900px){ .pilot-track{grid-template-columns:repeat(2,1fr);} .pilot-phase:nth-child(2){border-right:none;} .pilot-phase:nth-child(-n+2){border-bottom:1px solid var(--border);} }
+        @media(max-width:520px){ .pilot-track{grid-template-columns:1fr;} .pilot-phase{border-right:none;border-bottom:1px solid var(--border);} .pilot-phase:last-child{border-bottom:none;} }
+
+        /* ── FAQ (mirrors homepage .faq styles) ── */
+        .faq { padding:5.5rem 0;border-top:1px solid var(--border); }
+        .faq-grid { display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.6fr);gap:4rem;align-items:start; }
+        .faq-title { font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;letter-spacing:-0.035em;line-height:1.06;text-wrap:balance; }
+        .faq-aside { font-size:0.88rem;color:var(--text-3);line-height:1.7;margin-top:1.25rem; }
+        .faq-aside a { color:var(--red);text-decoration:none;border-bottom:1px solid rgba(232,93,84,0.35); }
+        .faq-aside a:hover { border-bottom-color:var(--red); }
+        .faq-list { border-top:1px solid var(--border); }
+        .faq-item { border-bottom:1px solid var(--border); }
+        .faq-item summary { list-style:none;cursor:pointer;padding:1.35rem 2.5rem 1.35rem 0;position:relative;
+                            font-size:1.02rem;font-weight:650;letter-spacing:-0.015em;line-height:1.4;
+                            color:var(--white);transition:color 0.2s; }
+        .faq-item summary::-webkit-details-marker { display:none; }
+        .faq-item summary:hover { color:var(--red); }
+        .faq-item summary:focus-visible { outline:2px solid var(--red);outline-offset:3px;border-radius:4px; }
+        .faq-item summary::after { content:'';position:absolute;right:0.35rem;top:1.72rem;width:9px;height:9px;
+                                   border-right:1.5px solid var(--gray-500);border-bottom:1.5px solid var(--gray-500);
+                                   transform:rotate(45deg);transition:transform 0.25s,border-color 0.2s; }
+        .faq-item[open] summary::after { transform:rotate(-135deg);border-color:var(--red); }
+        .faq-item[open] summary { color:var(--red); }
+        .faq-answer { padding:0 2.5rem 1.6rem 0;font-size:0.92rem;color:var(--gray-400);line-height:1.75;max-width:62ch; }
+        .faq-answer p + p { margin-top:0.85rem; }
+        .faq-answer strong { color:var(--white);font-weight:600; }
+        .faq-answer a { color:var(--red); }
+        @media(max-width:900px){ .faq-grid{grid-template-columns:1fr;gap:2.25rem;} .faq-answer{padding-right:0;} }
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3SNRHD3G91"></script>
 <script>
@@ -1063,7 +1112,7 @@
             </div>
             <div class="hero-stats fade-in delay-4">
                 <!-- Counts verified against core_engine: _SEED_PROVIDERS (116),
-                     compliance.py FRAMEWORKS (19), forge-codebook.yaml event_types (22),
+                     compliance.py FRAMEWORKS (21), forge-codebook.yaml event_types (22),
                      /siem/supported platforms (17). DLP/threat-signature counts are
                      deliberately not shown as a stat here — see "configurable DLP engine"
                      language elsewhere on this page and forge-context.md §31. -->
@@ -1072,7 +1121,7 @@
                     <div class="stat-label">AI providers tracked</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-num">19</div>
+                    <div class="stat-num">21</div>
                     <div class="stat-label">Compliance frameworks</div>
                 </div>
                 <div class="stat">
@@ -1130,6 +1179,20 @@
         </div>
     </div>
 </section>
+
+<!--  PROOF BAND — deployment facts buyers check first. Keep every claim
+      consistent with llms.txt (self-hosting is conditional; kernel driver is
+      Windows-only; inline blocking is cross-platform).  -->
+<div class="proof-band" aria-label="Deployment facts">
+    <div class="container">
+        <ul class="proof-list">
+            <li><i class="fa-solid fa-server" aria-hidden="true"></i><span><strong>Self-hosted control plane</strong>Agent activity and traces stay in your environment</span></li>
+            <li><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><span><strong>Probes on the endpoint</strong>Sees local models and direct API calls a gateway misses</span></li>
+            <li><i class="fa-solid fa-hand" aria-hidden="true"></i><span><strong>Inline policy decisions</strong>Blocks on Windows, macOS and Linux before the call completes</span></li>
+            <li><i class="fa-solid fa-file-export" aria-hidden="true"></i><span><strong>Evidence to your SIEM</strong>CEF, LEEF, ECS and STIX 2.1 across 17 platforms</span></li>
+        </ul>
+    </div>
+</div>
 
 <!--  Privify FORGE HERO IMAGE  -->
 <section class="forge-image-section">
@@ -1725,11 +1788,11 @@
                 <div class="cmp-stat-label">Capabilities no other<br>platform offers</div>
             </div>
             <div class="cmp-stat">
-                <div class="cmp-stat-val">11</div>
+                <div class="cmp-stat-val">21</div>
                 <div class="cmp-stat-label">Compliance<br>frameworks</div>
             </div>
             <div class="cmp-stat">
-                <div class="cmp-stat-val">11</div>
+                <div class="cmp-stat-val">17</div>
                 <div class="cmp-stat-label">SIEM platform<br>integrations</div>
             </div>
             <div class="cmp-stat">
@@ -1799,7 +1862,7 @@
     <div class="container">
         <div class="section-header">
             <div class="section-eyebrow">Compliance</div>
-            <!-- Framework count: single source of truth is core_engine/compliance.py -> FRAMEWORKS (19). Update there first. -->
+            <!-- Framework count: single source of truth is core_engine/compliance.py -> FRAMEWORKS (21). Update there first. -->
             <h2 class="section-title">Regulated differently. Governed accordingly.</h2>
             <p class="section-sub">Every regulated industry maps AI risk to a different set of controls. Privify FORGE ships with 21 frameworks pre-mapped to the configurable DLP engine and policy evidence — pick your industry to see which ones apply to you.</p>
         </div>
@@ -1895,9 +1958,9 @@
         </div>
 
         <p class="ind-footnote">
-            Frameworks shown are ones Privify FORGE maps controls to today, across 19 total —
+            Frameworks shown are ones Privify FORGE maps controls to today, across 21 total —
             GDPR, HIPAA, SOC 2, PCI DSS, DPDP, PDPA, PIPEDA, EU AI Act, DSA, CA SB 53/AB 853, NIST AI RMF,
-            ISO 42001, CCPA/CPRA, SR 11-7, NYDFS 500, GLBA, DORA, FINRA AI Guidance, Colorado AI Act.
+            ISO 42001, CCPA/CPRA, SR 11-7, NYDFS 500, GLBA, DORA, FINRA AI Guidance, Colorado AI Act, DIFC Regulation 10, ADGM Data Protection Regulations 2021.
             Tamper-evident SHA256 audit chain on every event. CSV export for audit submission.
             Don't see a regime you need? <a href="../contact.html">Tell us</a> — a new framework pack is usually the fastest thing we can add.
         </p>
@@ -1938,6 +2001,101 @@
             <div class="edn-inner">
                 <span class="edn-icon">&#9432;</span>
                 <span>Each deployment layer works independently. Start with Step 1 and add coverage when you need it — no rearchitecting required.</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--  PILOT PATH — evaluation stages (what a pilot proves), distinct from
+      #easy-deploy above, which covers infrastructure layers.  -->
+<section id="pilot">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">Pilot path</div>
+            <h2 class="section-title">See it before you enforce it.</h2>
+            <p class="section-sub">A Privify FORGE pilot is staged so nothing gets blocked until you have seen what is running and decided what should be stopped.</p>
+        </div>
+        <div class="pilot-track">
+            <div class="pilot-phase" style="--i:0">
+                <div class="pilot-label">Phase 01 · Discover</div>
+                <h4>What is actually running?</h4>
+                <p>Start with discovery only. Probes inventory every agent, local model, MCP server and outbound AI call — nothing is blocked yet.</p>
+                <div class="pilot-out"><span>You get</span>A first-scan inventory: what your policy names vs. what is really there.</div>
+            </div>
+            <div class="pilot-phase" style="--i:1">
+                <div class="pilot-label">Phase 02 · Classify</div>
+                <h4>Which of it is a risk?</h4>
+                <p>Separate sanctioned tools from shadow AI and rank agents by risk, with the interaction graph showing what each one touches.</p>
+                <div class="pilot-out"><span>You get</span>A prioritized list of the agents and paths that need a policy.</div>
+            </div>
+            <div class="pilot-phase" style="--i:2">
+                <div class="pilot-label">Phase 03 · Enforce</div>
+                <h4>What should be stopped?</h4>
+                <p>Test rules in simulation mode against real traffic, then switch the highest-risk ones to block, redact or pause for human approval.</p>
+                <div class="pilot-out"><span>You get</span>Inline control over the few actions that matter most.</div>
+            </div>
+            <div class="pilot-phase" style="--i:3">
+                <div class="pilot-label">Phase 04 · Prove</div>
+                <h4>Can we show an auditor?</h4>
+                <p>Forward events to your SIEM and map them to the frameworks you report against, with the full delegation chain attached.</p>
+                <div class="pilot-out"><span>You get</span>Evidence your SOC and auditors can replay.</div>
+            </div>
+        </div>
+        <div class="pilot-cta">
+            <a href="../contact.html?product=forge&amp;intent=poc" class="btn-primary">Scope a pilot</a>
+        </div>
+    </div>
+</section>
+
+<!--  FAQ — product-specific objections. Wording mirrors the homepage FAQ and
+      llms.txt guardrails; update all three together.  -->
+<section class="faq" id="faq">
+    <div class="container">
+        <div class="faq-grid">
+            <div>
+                <div class="section-eyebrow">FAQ</div>
+                <h2 class="faq-title">What security teams ask before a pilot</h2>
+                <p class="faq-aside">
+                    Something not covered here? <a href="../contact.html?product=forge&amp;intent=other">Ask us directly</a> —
+                    it reaches the founding team, not a queue.
+                </p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item" name="forge-faq">
+                    <summary>Does our agent data leave our network?</summary>
+                    <div class="faq-answer">
+                        <p>Privify FORGE is designed to run inside your own environment. The management plane, database and event store are yours, and the probes report to your management plane — not to us.</p>
+                        <p>In a self-hosted deployment, <strong>Privify never receives your agent activity, traces or DLP findings.</strong> A Privify-managed option is also available if you would rather not run it yourself.</p>
+                    </div>
+                </details>
+                <details class="faq-item" name="forge-faq">
+                    <summary>Do we have to route agent traffic through a gateway?</summary>
+                    <div class="faq-answer">
+                        <p><strong>Visibility doesn't depend on one.</strong> An MCP gateway can only govern traffic that is routed through it. Privify FORGE runs on the endpoint where the agent executes, so it also sees local models that never leave the machine, direct REST calls that never speak MCP, and AI used in the browser.</p>
+                        <p>Depending on where your agents run, a deployment combines endpoint agents, a browser extension, a proxy for CLI-based AI tools and host probes. We map the right mix with you.</p>
+                    </div>
+                </details>
+                <details class="faq-item" name="forge-faq">
+                    <summary>Does this replace our DLP or CASB?</summary>
+                    <div class="faq-answer">
+                        <p><strong>No — it covers the layer they were never pointed at.</strong> A CASB governs sanctioned SaaS and a DLP inspects data leaving known channels. Neither was built for one agent delegating to another, a tool call made on someone's behalf, or a model running on a developer's laptop.</p>
+                        <p>Privify FORGE governs that layer and forwards what it finds into the stack you already run.</p>
+                    </div>
+                </details>
+                <details class="faq-item" name="forge-faq">
+                    <summary>What happens before enforcement is switched on?</summary>
+                    <div class="faq-answer">
+                        <p>Nothing is blocked. Most teams start with discovery only, review the inventory, and then test rules in simulation mode to see what a policy <em>would</em> have stopped before turning it on.</p>
+                        <p>When you enable enforcement, blocking is inline on Windows, macOS and Linux. On Windows it additionally runs in the OS network stack via a kernel driver, evaluating policy at the TCP connect boundary regardless of how the agent routes its traffic.</p>
+                    </div>
+                </details>
+                <details class="faq-item" name="forge-faq">
+                    <summary>How does evidence reach our SIEM and auditors?</summary>
+                    <div class="faq-answer">
+                        <p>Events forward automatically to 17 SIEM platforms, including Splunk, Microsoft Sentinel and QRadar, in CEF, LEEF, ECS or STIX 2.1. Each event carries who acted, what was touched, and which policy decided.</p>
+                        <p>The same events map to controls across 21 regulatory frameworks, so one interaction can serve your GDPR, EU AI Act and SOC 2 reporting without a separate evidence hunt.</p>
+                    </div>
+                </details>
             </div>
         </div>
     </div>
