@@ -7,14 +7,14 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Privify — Privify FORGE. Discover, observe, and govern every AI agent across your enterprise in real time.">
+    <meta name="description" content="Agentic AI governance for the enterprise: discover shadow AI and local models, trace every delegation chain, and enforce policy in real time.">
     <meta name="keywords" content="AI governance, AI agent security, LLM observability, enterprise AI, shadow AI detection, AI compliance">
-    <meta property="og:title" content="Privify — Privify FORGE">
-    <meta property="og:description" content="Discover every AI agent. Observe every interaction. Govern every decision. Real-time AI governance for the enterprise.">
+    <meta property="og:title" content="Privify FORGE — AI Agent Governance &amp; Shadow AI Discovery">
+    <meta property="og:description" content="Discover every AI agent. Observe every interaction. Govern every decision. Agentic AI governance that runs where your agents run.">
     <meta property="og:image" content="/images/og-image.png">
-    <meta property="og:url content="https://privify.io/forge/">
+    <meta property="og:url" content="https://privify.io/forge/">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Privify FORGE — Privify</title>
+    <title>AI Agent Governance &amp; Shadow AI Discovery — Privify FORGE</title>
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1040,6 +1040,56 @@
   gtag('js', new Date());
   gtag('config', 'G-3SNRHD3G91');
 </script>
+    <!-- FAQPage structured data: generated from the visible #faq section.
+         If you edit a question or answer there, update it here too. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does our agent data leave our network?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Privify FORGE is designed to run inside your own environment. The management plane, database and event store are yours, and the probes report to your management plane — not to us. In a self-hosted deployment, Privify never receives your agent activity, traces or DLP findings. A Privify-managed option is also available if you would rather not run it yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we have to route agent traffic through a gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Visibility doesn't depend on one. An MCP gateway can only govern traffic that is routed through it. Privify FORGE runs on the endpoint where the agent executes, so it also sees local models that never leave the machine, direct REST calls that never speak MCP, and AI used in the browser. Depending on where your agents run, a deployment combines endpoint agents, a browser extension, a proxy for CLI-based AI tools and host probes. We map the right mix with you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this replace our DLP or CASB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — it covers the layer they were never pointed at. A CASB governs sanctioned SaaS and a DLP inspects data leaving known channels. Neither was built for one agent delegating to another, a tool call made on someone's behalf, or a model running on a developer's laptop. Privify FORGE governs that layer and forwards what it finds into the stack you already run."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens before enforcement is switched on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing is blocked. Most teams start with discovery only, review the inventory, and then test rules in simulation mode to see what a policy would have stopped before turning it on. When you enable enforcement, blocking is inline on Windows, macOS and Linux. On Windows it additionally runs in the OS network stack via a kernel driver, evaluating policy at the TCP connect boundary regardless of how the agent routes its traffic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does evidence reach our SIEM and auditors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Events forward automatically to 17 SIEM platforms, including Splunk, Microsoft Sentinel and QRadar, in CEF, LEEF, ECS or STIX 2.1. Each event carries who acted, what was touched, and which policy decided. The same events map to controls across 21 regulatory frameworks, so one interaction can serve your GDPR, EU AI Act and SOC 2 reporting without a separate evidence hunt."
+      }
+    }
+  ]
+}
+    </script>
 </head>
 <body>
 
@@ -1261,7 +1311,7 @@
         <div class="section-header">
             <div class="section-eyebrow">Platform</div>
             <h2 class="section-title">Three pillars. One control plane.</h2>
-            <p class="section-sub">Privify is not a single tool. It is an integrated governance layer operating at every point where AI agents exist in your enterprise.</p>
+            <p class="section-sub">Privify FORGE is not a single tool. It is an integrated governance layer for agentic AI, operating at every point where AI agents exist in your enterprise.</p>
         </div>
         <div class="pillars-grid">
             <div class="pillar">
@@ -1290,6 +1340,7 @@
                     <li>Trace DAG with animated replay</li>
                     <li>Quality scoring: 6-dimension radar per agent</li>
                     <li>Anomaly detection with baseline deviation alerts</li>
+                    <li>Per-agent cost and token attribution</li>
                     <li>OpenTelemetry OTLP receiver — no rip-and-replace</li>
                 </ul>
                 <div class="pillar-glow"></div>
