@@ -197,7 +197,7 @@
             border:1px solid var(--border-hover); transition:all 0.2s;
         }
         .btn-secondary:hover { background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.25); }
-        .hero-stats { display:flex; gap:2.5rem; flex-wrap:wrap; }
+        .hero-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5rem; max-width:560px; }
         .stat { }
         .stat-num { font-size:1.75rem; font-weight:700; color:var(--white); letter-spacing:-0.02em; }
         .stat-label { font-size:0.8rem; color:var(--gray-500); margin-top:2px; }
@@ -287,9 +287,9 @@
         .pillar:hover { background:var(--surface-2); }
         .pillar-num { font-family:var(--mono); font-size:0.7rem; color:var(--gray-500); margin-bottom:1.25rem; }
         .pillar-icon { width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem; font-size:1.25rem; }
-        .pillar-icon.blue { background:rgba(59,130,246,0.12); }
-        .pillar-icon.teal { background:rgba(20,184,166,0.12); }
-        .pillar-icon.purple { background:rgba(139,92,246,0.12); }
+        .pillar-icon.blue { background:rgba(59,130,246,0.12); color:rgb(59,130,246); }
+        .pillar-icon.teal { background:rgba(20,184,166,0.12); color:rgb(20,184,166); }
+        .pillar-icon.purple { background:rgba(139,92,246,0.12); color:rgb(139,92,246); }
         .pillar h3 { font-size:1.25rem; font-weight:700; margin-bottom:0.75rem; }
         .pillar .pillar-q { font-size:0.95rem; font-weight:600; color:var(--red); margin:-0.35rem 0 0.75rem; line-height:1.4; }
         .pillar p { font-size:0.9rem; color:var(--gray-500); line-height:1.65; }
@@ -508,7 +508,7 @@
             .hero-content{grid-template-columns:1fr;text-align:center;gap:3rem;}
             .hero-visual{order:-1;}
             .hero-actions{justify-content:center;}
-            .hero-stats{justify-content:center;}
+            .hero-stats{margin:0 auto;}
             .hero-subtitle{margin:0 auto 2.5rem;}
             .pillars-grid{grid-template-columns:1fr;}
             .features-grid{grid-template-columns:repeat(2,1fr);}
@@ -1266,7 +1266,7 @@
         <div class="pillars-grid">
             <div class="pillar">
                 <div class="pillar-num">01 /</div>
-                <div class="pillar-icon blue"><i class="fa-solid fa-radar" style="color:var(--red)"></i></div>
+                <div class="pillar-icon blue"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
                 <h3>Discovery</h3>
                 <p class="pillar-q">What is actually running?</p>
                 <p>Find every agent — sanctioned or shadow, cloud or local. Four parallel probes across endpoints, network traffic, filesystem, and behavior patterns.</p>
@@ -1281,7 +1281,7 @@
             </div>
             <div class="pillar">
                 <div class="pillar-num">02 /</div>
-                <div class="pillar-icon teal"></div>
+                <div class="pillar-icon teal"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
                 <h3>Observability</h3>
                 <p class="pillar-q">What did it touch, and who delegated it?</p>
                 <p>See what agents do — not just that they ran. Full interaction graph across human↔agent, agent↔agent, and agent↔tool. The delegation chain made visible.</p>
@@ -1296,7 +1296,7 @@
             </div>
             <div class="pillar">
                 <div class="pillar-num">03 /</div>
-                <div class="pillar-icon purple"></div>
+                <div class="pillar-icon purple"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
                 <h3>Governance</h3>
                 <p class="pillar-q">What happens before harm completes?</p>
                 <p>Stop bad things before they complete. Policy evaluation on every interaction, mid-flight intervention, human approval gates, and quality SLAs.</p>
