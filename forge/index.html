@@ -291,6 +291,7 @@
         .pillar-icon.teal { background:rgba(20,184,166,0.12); }
         .pillar-icon.purple { background:rgba(139,92,246,0.12); }
         .pillar h3 { font-size:1.25rem; font-weight:700; margin-bottom:0.75rem; }
+        .pillar .pillar-q { font-size:0.95rem; font-weight:600; color:var(--red); margin:-0.35rem 0 0.75rem; line-height:1.4; }
         .pillar p { font-size:0.9rem; color:var(--gray-500); line-height:1.65; }
         .pillar-features { list-style:none; margin-top:1.5rem; display:flex; flex-direction:column; gap:0.5rem; }
         .pillar-features li { font-size:0.825rem; color:var(--gray-500); display:flex; align-items:flex-start; gap:0.5rem; }
@@ -976,6 +977,12 @@
         .theme-toggle .icon-moon { display: block; }
         [data-theme="light"] .theme-toggle .icon-sun  { display: block; }
         [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+        /* ── HERO secondary links (demoted from buttons: one primary action) ── */
+        .hero-links { display:flex; flex-wrap:wrap; gap:1.5rem; margin:-2rem 0 2.75rem; font-size:0.85rem; }
+        @media(max-width:1024px){ .hero-links{justify-content:center;} }
+        .hero-links a { color:var(--gray-500); text-decoration:none; display:inline-flex; align-items:center; gap:0.35rem; border-bottom:1px solid transparent; transition:color 0.2s,border-color 0.2s; }
+        .hero-links a:hover { color:var(--red); border-bottom-color:var(--red); }
+
         /* ── PROOF BAND (under hero) ── */
         .proof-band { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--surface); padding:1.1rem 0; }
         .proof-list { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
@@ -1099,14 +1106,16 @@
             </h1>
             <p class="hero-tagline fade-in delay-1">Privify FORGE — Federated Oversight &amp; Risk Governance Engine</p>
             <p class="hero-subtitle fade-in delay-2">
-                Privify discovers every AI agent running in your environment — sanctioned or shadow — maps every interaction, and enforces policy in real time. Three pillars: Discovery, Observability, Governance.
+                Privify discovers every AI agent running in your environment — sanctioned or shadow — maps every interaction, and enforces policy in real time, on the endpoint, before a risky action completes.
             </p>
             <div class="hero-actions fade-in delay-3">
                 <a href="../request/index.html" class="btn-primary">Request early access</a>
                 <a href="demo/index.html" class="btn-secondary">&#9654; Try interactive demo</a>
-                <a href="#platform" class="btn-secondary" style="border-color:var(--border);">See how it works</a>
-                <a href="forge_brochure.pdf" download class="btn-secondary" style="border-color:var(--border);display:inline-flex;align-items:center;gap:0.4rem;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div class="hero-links fade-in delay-3">
+                <a href="#platform">See how it works</a>
+                <a href="forge_brochure.pdf" download>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     Download brochure
                 </a>
             </div>
@@ -1259,6 +1268,7 @@
                 <div class="pillar-num">01 /</div>
                 <div class="pillar-icon blue"><i class="fa-solid fa-radar" style="color:var(--red)"></i></div>
                 <h3>Discovery</h3>
+                <p class="pillar-q">What is actually running?</p>
                 <p>Find every agent — sanctioned or shadow, cloud or local. Four parallel probes across endpoints, network traffic, filesystem, and behavior patterns.</p>
                 <ul class="pillar-features">
                     <li>Endpoint probe: detects AI library imports & local LLMs (Ollama, LM Studio, vLLM)</li>
@@ -1273,6 +1283,7 @@
                 <div class="pillar-num">02 /</div>
                 <div class="pillar-icon teal"></div>
                 <h3>Observability</h3>
+                <p class="pillar-q">What did it touch, and who delegated it?</p>
                 <p>See what agents do — not just that they ran. Full interaction graph across human↔agent, agent↔agent, and agent↔tool. The delegation chain made visible.</p>
                 <ul class="pillar-features">
                     <li>Live interaction graph: every delegation, message, and tool call</li>
@@ -1287,6 +1298,7 @@
                 <div class="pillar-num">03 /</div>
                 <div class="pillar-icon purple"></div>
                 <h3>Governance</h3>
+                <p class="pillar-q">What happens before harm completes?</p>
                 <p>Stop bad things before they complete. Policy evaluation on every interaction, mid-flight intervention, human approval gates, and quality SLAs.</p>
                 <ul class="pillar-features">
                     <li>Policy engine: condition DSL, simulation mode, versioned rules</li>
@@ -1571,25 +1583,25 @@
                 <div class="adv-icon"></div>
                 <h4>OS-level endpoint detection</h4>
                 <p>Privify's endpoint probe scans running processes, detects AI library imports, and discovers local LLM servers (Ollama, LM Studio, vLLM) that generate zero outbound traffic. Network-only tools are completely blind to these. We aren't.</p>
-                <span class="adv-tag adv-unique">Unique capability</span>
+                <span class="adv-tag adv-unique">Endpoint-level</span>
             </div>
             <div class="advantage">
                 <div class="adv-icon"></div>
                 <h4>Full interaction graph including agent↔agent</h4>
-                <p>When Agent A delegates to Agent B who calls Tool C, we see and govern the entire chain. Most platforms only see the first hop — human sends prompt, AI responds. The real risk — data leakage, prompt injection, unauthorized delegation — lives in the delegation path.</p>
-                <span class="adv-tag adv-unique">Unique capability</span>
+                <p>When Agent A delegates to Agent B who calls Tool C, we see and govern the entire chain. A gateway sees the hop that passes through it — human sends prompt, AI responds. The real risk — data leakage, prompt injection, unauthorized delegation — lives in the delegation path.</p>
+                <span class="adv-tag adv-unique">Delegation chain</span>
             </div>
             <div class="advantage">
                 <div class="adv-icon">⏸</div>
                 <h4>Mid-flight intervention — not post-hoc alerting</h4>
                 <p>Policy evaluation runs the moment an interaction is captured — before the response reaches its destination. BLOCK halts instantly. REDACT strips sensitive content and allows through. PAUSE suspends and opens a human approval queue. This is control, not just visibility.</p>
-                <span class="adv-tag adv-unique">Unique capability</span>
+                <span class="adv-tag adv-unique">Inline control</span>
             </div>
             <div class="advantage">
                 <div class="adv-icon"></div>
                 <h4>Quality SLAs linked to governance</h4>
                 <p>Quality scoring (6 dimensions, every interaction) feeds directly into the governance engine. A quality SLA breach — hallucination rate exceeds threshold, task completion drops — triggers the same ALERT or SUSPEND workflow as a security policy violation. One control plane for both.</p>
-                <span class="adv-tag adv-unique">Unique capability</span>
+                <span class="adv-tag adv-unique">One control plane</span>
             </div>
             <div class="advantage">
                 <div class="adv-icon"></div>
@@ -1666,8 +1678,8 @@
     <div class="container">
         <div class="section-header">
             <div class="section-eyebrow">Capability Comparison</div>
-            <h2 class="section-title">Built for what others <span style="color:var(--red)">weren't</span></h2>
-            <p class="section-sub">Most AI tools were built for a single persona &mdash; the engineer, the security team, or the compliance officer. Privify FORGE was designed from day one to serve all three, from a single deployment.</p>
+            <h2 class="section-title">Where a gateway stops, <span style="color:var(--red)">FORGE keeps going</span></h2>
+            <p class="section-sub">An AI gateway governs the traffic routed through it. Privify FORGE runs where agents execute, so it also covers what never reaches the gateway. Here is what that changes, capability by capability.</p>
         </div>
 
         <div class="cmp-wrap">
@@ -1676,7 +1688,7 @@
                 <thead>
                     <tr>
                         <th class="cmp-col-cap">Capability</th>
-                        <th class="cmp-col-others">Other platforms</th>
+                        <th class="cmp-col-others">Gateway-only tools</th>
                         <th class="cmp-col-forge">Privify FORGE</th>
                     </tr>
                 </thead>
@@ -1687,17 +1699,17 @@
                     </tr>
                     <tr>
                         <td class="cmp-cap">Shadow AI detection</td>
-                        <td class="cmp-others"><span class="cmp-partial">Partial</span></td>
+                        <td class="cmp-others"><span class="cmp-partial">Traffic routed through the gateway</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">OS + network + file system</span></td>
                     </tr>
                     <tr>
-                        <td class="cmp-cap">Local LLM detection <span class="cmp-unique">only Privify FORGE</span></td>
-                        <td class="cmp-others"><span class="cmp-no">Not available</span></td>
+                        <td class="cmp-cap">Local LLM detection</td>
+                        <td class="cmp-others"><span class="cmp-no">Not visible &mdash; no traffic reaches the gateway</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">Endpoint probe</span></td>
                     </tr>
                     <tr>
-                        <td class="cmp-cap">Agent-to-agent visibility <span class="cmp-unique">only Privify FORGE</span></td>
-                        <td class="cmp-others"><span class="cmp-no">Not available</span></td>
+                        <td class="cmp-cap">Agent-to-agent visibility</td>
+                        <td class="cmp-others"><span class="cmp-partial">Hops that pass through the gateway</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">Full interaction graph</span></td>
                     </tr>
 
@@ -1707,13 +1719,13 @@
                     </tr>
                     <tr>
                         <td class="cmp-cap">Trace DAG with replay</td>
-                        <td class="cmp-others"><span class="cmp-partial">Basic or partial</span></td>
+                        <td class="cmp-others"><span class="cmp-partial">Request and response logs</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">Trace DAG with animated replay</span></td>
                     </tr>
                     <tr>
                         <td class="cmp-cap">MCP server governance</td>
-                        <td class="cmp-others"><span class="cmp-no">Not available</span></td>
-                        <td class="cmp-forge-cell"><span class="cmp-yes">Autodiscovery</span></td>
+                        <td class="cmp-others"><span class="cmp-partial">Servers registered behind the gateway</span></td>
+                        <td class="cmp-forge-cell"><span class="cmp-yes">Autodiscovery on the endpoint</span></td>
                     </tr>
 
                     <tr class="cmp-group">
@@ -1722,17 +1734,17 @@
                     </tr>
                     <tr>
                         <td class="cmp-cap">DLP scanning</td>
-                        <td class="cmp-others"><span class="cmp-partial">Limited or vendor-locked</span></td>
+                        <td class="cmp-others"><span class="cmp-partial">Gateway traffic only</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">Configurable engine &middot; real-time</span></td>
                     </tr>
                     <tr>
                         <td class="cmp-cap">AI firewall &amp; intervention</td>
-                        <td class="cmp-others"><span class="cmp-partial">Guardrails only</span></td>
-                        <td class="cmp-forge-cell"><span class="cmp-yes">10 signatures &middot; inline block</span></td>
+                        <td class="cmp-others"><span class="cmp-partial">Inline, for gateway traffic only</span></td>
+                        <td class="cmp-forge-cell"><span class="cmp-yes">Configurable signatures &middot; inline block</span></td>
                     </tr>
                     <tr>
-                        <td class="cmp-cap">Human-in-the-loop approvals <span class="cmp-unique">only Privify FORGE</span></td>
-                        <td class="cmp-others"><span class="cmp-no">Not available</span></td>
+                        <td class="cmp-cap">Human-in-the-loop approvals</td>
+                        <td class="cmp-others"><span class="cmp-partial">Gateway traffic only</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">Approval queue &middot; configurable</span></td>
                     </tr>
 
@@ -1742,7 +1754,7 @@
                     </tr>
                     <tr>
                         <td class="cmp-cap">Quality SLAs</td>
-                        <td class="cmp-others"><span class="cmp-partial">Partial &mdash; single dimension</span></td>
+                        <td class="cmp-others"><span class="cmp-partial">Usually separate tooling</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">6 dimensions &middot; enforced</span></td>
                     </tr>
 
@@ -1752,18 +1764,18 @@
                     </tr>
                     <tr>
                         <td class="cmp-cap">Compliance frameworks</td>
-                        <td class="cmp-others"><span class="cmp-partial">1&ndash;3 frameworks, basic</span></td>
+                        <td class="cmp-others"><span class="cmp-partial">Evidence from gateway logs only</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">21 frameworks &middot; audit-ready</span></td>
                     </tr>
                     <tr>
                         <td class="cmp-cap">SIEM integration</td>
-                        <td class="cmp-others"><span class="cmp-partial">Basic or single platform</span></td>
+                        <td class="cmp-others"><span class="cmp-partial">Gateway events only</span></td>
                         <td class="cmp-forge-cell"><span class="cmp-yes">17 platforms &middot; real-time forward</span></td>
                     </tr>
                     <tr>
-                        <td class="cmp-cap">Deployment model</td>
-                        <td class="cmp-others"><span class="cmp-partial">SaaS only or cloud-locked</span></td>
-                        <td class="cmp-forge-cell"><span class="cmp-yes">Cloud &middot; on-prem &middot; airgap &middot; hybrid</span></td>
+                        <td class="cmp-cap">Where it runs</td>
+                        <td class="cmp-others"><span class="cmp-partial">In the traffic path</span></td>
+                        <td class="cmp-forge-cell"><span class="cmp-yes">Endpoint + network &middot; cloud, on-prem, airgap, hybrid</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -1774,9 +1786,8 @@
             <div>
                 <div class="cmp-obs-eyebrow">The Privify FORGE difference</div>
                 <div class="cmp-obs-text">
-                    No other platform governs the <strong>full AI stack</strong> &mdash; detection, observability,
-                    security, and compliance &mdash; from a single deployment.
-                    Privify FORGE is purpose-built to serve the <strong>CISO, the AI engineer, and the compliance team</strong>
+                    Privify FORGE governs the <strong>full AI stack</strong> &mdash; detection, observability,
+                    security, and compliance &mdash; from a single deployment, and it is purpose-built to serve the <strong>CISO, the AI engineer, and the compliance team</strong>
                     without asking any of them to compromise.
                 </div>
             </div>
@@ -1784,8 +1795,8 @@
 
         <div class="cmp-stats">
             <div class="cmp-stat">
-                <div class="cmp-stat-val">5</div>
-                <div class="cmp-stat-label">Capabilities no other<br>platform offers</div>
+                <div class="cmp-stat-val">4</div>
+                <div class="cmp-stat-label">Discovery probes<br>on the endpoint</div>
             </div>
             <div class="cmp-stat">
                 <div class="cmp-stat-val">21</div>
