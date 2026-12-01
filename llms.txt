@@ -12,6 +12,8 @@ models without consent or compensation. Privify builds the control layer for bot
 
 ## Privify FORGE — AI agent governance for enterprises
 
+Category: agentic AI governance (also described as AI agent governance and shadow AI discovery).
+
 Status: early access.
 
 Privify FORGE discovers every AI agent running in an environment, traces what each one does, and
