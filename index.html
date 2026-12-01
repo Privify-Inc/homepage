@@ -199,7 +199,31 @@
         /* DIFFERENTIATOR */
         .diff-label { font-family:var(--mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
                       color:var(--gray-500);margin-top:3rem;margin-bottom:1.1rem; }
-        .diff-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1rem; }
+        .diff-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:1rem; }
+        /* ── "How it works" flow diagram ── */
+        .flow { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:2.5rem; margin-top:3rem; }
+        .flow-stage { position:relative; background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
+                      padding:1.5rem 1.4rem; display:flex; flex-direction:column; gap:0.5rem; }
+        .flow-stage:not(:last-child)::after { content:'→'; position:absolute; right:-1.85rem; top:50%; transform:translateY(-50%);
+                      color:var(--red); font-size:1.25rem; }
+        .flow-stage-govern { border-color:rgba(232,93,84,0.45); background:rgba(232,93,84,0.06); }
+        .flow-step { font-family:var(--mono); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--red); }
+        .flow-title { font-size:1.125rem; font-weight:700; color:var(--white); }
+        .flow-body { font-size:0.875rem; line-height:1.6; color:var(--gray-400); }
+        .flow-chips { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.2rem; }
+        .flow-chips span { font-family:var(--mono); font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase;
+                           padding:0.3rem 0.55rem; border-radius:6px; border:1px solid rgba(232,93,84,0.45); color:var(--white); }
+        .flow-foot { font-family:var(--mono); font-size:0.75rem; color:var(--text-3); margin-top:1.25rem; letter-spacing:0.04em; }
+        @media(max-width:768px){
+            .flow { grid-template-columns:1fr; gap:2.25rem; }
+            .flow-stage:not(:last-child)::after { content:'↓'; right:auto; left:50%; top:auto; bottom:-1.85rem; transform:translateX(-50%); }
+        }
+        /* Homepage :root redeclares the dark tokens after theme.css, so light mode needs explicit values. */
+        [data-theme="light"] .flow-stage { background:#FFFFFF; border-color:rgba(0,0,0,0.1); }
+        [data-theme="light"] .flow-stage-govern { background:#FDF3F2; border-color:rgba(179,54,42,0.4); }
+        [data-theme="light"] .flow-title, [data-theme="light"] .flow-chips span { color:#0A0A0A; }
+        [data-theme="light"] .flow-body { color:#4B5563; }
+
         /* surface-2 so the cards read against the section's --surface ground */
         .diff-card { background:var(--surface-2);border:1px solid var(--border);border-radius:14px;
                      padding:1.5rem 1.35rem;transition:border-color 0.25s; }
@@ -508,9 +532,7 @@
                 </p>
                 <ul class="fork-points">
                     <li>Find shadow AI your perimeter never sees — including local models on developer machines</li>
-                    <li>Full interaction graph: human to agent, agent to agent, agent to tool</li>
                     <li>Inline enforcement, DLP and human-in-the-loop approvals</li>
-                    <li>21 regulatory frameworks, audit evidence out of the box</li>
                 </ul>
                 <div class="fork-actions">
                     <a href="contact.html?product=forge" class="btn btn-forge">
@@ -535,8 +557,6 @@
                 <ul class="fork-points">
                     <li>Opt out of AI training datasets</li>
                     <li>See which services are harvesting your data</li>
-                    <li>Earn rewards when your data is licensed ethically</li>
-                    <li>Works with Google, LinkedIn, Amazon and more</li>
                 </ul>
                 <div class="fork-actions">
                     <a href="shield/index.html#waitlist" class="btn btn-shield">
@@ -600,10 +620,8 @@
             <div class="section-eyebrow">Why not just use a gateway?</div>
             <h2 class="section-title">The agents your gateway will never see</h2>
             <p class="section-sub">
-                An MCP gateway only sees traffic that chooses to speak MCP. Local models, direct API calls, and
-                an employee pasting into a chat window all reach the internet without ever routing through
-                one — and that's exactly where AI risk actually shows up. Privify FORGE runs on the endpoint,
-                where the agent actually executes, so it catches all three.
+                An MCP gateway only sees traffic that chooses to speak MCP. Local models, direct API calls and
+                browser AI never route through one. Privify FORGE runs on the endpoint, so it catches all three.
             </p>
             <a href="forge/index.html#coverage" class="btn btn-forge" style="margin-top:1.5rem;display:inline-flex;">
                 See the full coverage map <i class="fa-solid fa-arrow-right fa-xs"></i>
@@ -616,20 +634,12 @@
         <div class="diff-label">What that gap costs you</div>
         <div class="diff-grid">
             <div class="diff-card">
-                <h4><i class="fa-solid fa-file-shield"></i> Shadow AI you can't attest to</h4>
-                <p>A control you cannot evidence will not survive an audit — and no one can evidence a model they never knew was running.</p>
-            </div>
-            <div class="diff-card">
                 <h4><i class="fa-solid fa-chart-pie"></i> Coverage numbers that flatter you</h4>
                 <p>A gateway can only report the traffic that reached it, so the gap never appears in the percentage you take to the board.</p>
             </div>
             <div class="diff-card">
                 <h4><i class="fa-solid fa-hand"></i> Detection is not prevention</h4>
                 <p>Auditors separate a control that stops an action from a log that records one — only one of them satisfies a preventive requirement.</p>
-            </div>
-            <div class="diff-card">
-                <h4><i class="fa-solid fa-user-shield"></i> Your largest exposure is human</h4>
-                <p>Most AI incidents begin with an employee and a chat window, not an autonomous agent — the same policy has to reach both.</p>
             </div>
         </div>
 
@@ -652,6 +662,28 @@
                 See how each stage works <i class="fa-solid fa-arrow-right fa-xs"></i>
             </a>
         </div>
+
+        <!-- Flow diagram: the three stages as an ordered list (read in order by screen
+             readers). Claims mirror llms.txt: 4 host probes, interaction graph, inline
+             decisions. Probes deliberately not named here. -->
+        <ol class="flow" aria-label="How Privify FORGE works, in three stages">
+            <li class="flow-stage">
+                <span class="flow-step">01 &middot; Discover</span>
+                <span class="flow-title">4 host probes</span>
+                <span class="flow-body">Find every agent, sanctioned or shadow, including local models and direct API calls.</span>
+            </li>
+            <li class="flow-stage">
+                <span class="flow-step">02 &middot; Observe</span>
+                <span class="flow-title">Interaction graph</span>
+                <span class="flow-body">Every call becomes a hop you can trace: human to agent, agent to agent, agent to tool.</span>
+            </li>
+            <li class="flow-stage flow-stage-govern">
+                <span class="flow-step">03 &middot; Govern</span>
+                <span class="flow-title">Inline policy decision</span>
+                <span class="flow-chips"><span>Block</span><span>Redact</span><span>Flag</span><span>Pause</span></span>
+            </li>
+        </ol>
+        <p class="flow-foot">Runs in your environment &middot; events export to your SIEM</p>
 
     </div>
 </section>
