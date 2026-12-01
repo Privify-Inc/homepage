@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://privify-sentry.azurewebsites.net https://api.privify.io https://formspree.io https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      /* Runs before first paint: if the intro already played this session, hide it
+         via CSS so returning visitors never see a flash of the splash. */
+      try { if (sessionStorage.getItem('privifyIntroSeen')) document.documentElement.classList.add('intro-seen'); } catch (e) {}
+    </script>
     <meta name="description" content="Privify builds AI control infrastructure. Privify FORGE brings agentic AI governance to enterprises. Privify SHIELD protects individuals from data harvesting.">
     <meta property="og:title" content="Privify — AI Agent Governance &amp; Personal Data Protection">
     <meta property="og:description" content="Privify FORGE for enterprises: discover, observe and govern every AI agent. Privify SHIELD for individuals: take back your data.">
@@ -18,11 +23,11 @@
         * { margin:0; padding:0; box-sizing:border-box; }
         :root {
             /* Privify FORGE / enterprise track — existing brand accent */
-            --red:#E85D54; --red-dim:rgba(232,93,84,0.1); --red-glow:rgba(232,93,84,0.22);
+            --red:#E85D54; --red-btn:#D2433A; --red-btn-hover:#B9372E; --red-dim:rgba(232,93,84,0.1); --red-glow:rgba(232,93,84,0.22);
             /* Privify SHIELD / consumer track — introduced for product-track separation */
             --cyan:#22D3EE; --cyan-dim:rgba(34,211,238,0.1); --cyan-glow:rgba(34,211,238,0.22);
             --black:#000; --white:#fff;
-            --gray-400:#9CA3AF; --text-3:#858C97; --gray-500:#6B7280; --gray-600:#4B5563;
+            --gray-400:#9CA3AF; --text-3:#858C97; --gray-500:#858C97; --gray-600:#4B5563;
             --gray-700:#374151; --gray-800:#1F2937;
             --surface:#0d0d0d; --surface-2:#111111; --surface-3:#161616;
             --border:rgba(255,255,255,0.07); --border-h:rgba(255,255,255,0.14);
@@ -37,23 +42,37 @@
            matches body's own per-theme color exactly so the fade-out never
            flashes. */
         .intro-splash { position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
-            background:#000;opacity:1;transition:opacity 0.7s ease; }
+            background:#000;opacity:1;transition:opacity 0.35s ease; }
         [data-theme="light"] .intro-splash { background:#F2F2F6; }
         .intro-splash img { width:clamp(160px,20vw,300px);height:auto; }
         .intro-splash.hide { opacity:0;pointer-events:none; }
         @media (prefers-reduced-motion: reduce) { .intro-splash { display:none; } }
+        /* Set by the inline head script once the splash has played this session. */
+        .intro-seen .intro-splash { display:none; }
+        /* Light theme: darker red so red text passes AA (4.95:1). Scoped here, not in
+           theme.css, because other pages still put theme-flipped text on --red. */
+        [data-theme="light"] { --red:#B3362A; --text-3:#565D69; }
+        [data-theme="light"] .fu-trust { color:#565D69; }
+        /* theme.css sets .fork-card * { color:inherit } in light mode, which would turn the
+           button text near-black on red (4.3:1); keep it white. */
+        [data-theme="light"] .fork-card .btn-forge { color:#fff; }
+        /* Cyan text is unreadable on light surfaces (1.5:1); the cyan fills stay. */
+        [data-theme="light"] .cyan,
+        [data-theme="light"] .fork-card.shield .fork-audience,
+        [data-theme="light"] .fork-card.shield .fork-status,
+        [data-theme="light"] .track-shield .track-tag { color:#0B6A82; }
         .container { max-width:1200px; margin:0 auto; padding:0 2rem; position:relative; z-index:2; }
 
         /* NAV */
         .header { position:fixed;top:0;left:0;right:0;padding:1.25rem 0;background:rgba(0,0,0,0.85);backdrop-filter:blur(16px);z-index:1000;border-bottom:1px solid var(--border);transition:all 0.3s; }
         .header.scrolled { padding:0.875rem 0;background:rgba(0,0,0,0.96); }
         nav { display:flex;justify-content:space-between;align-items:center; }
-        .logo { display:flex;align-items:center;gap:0.625rem;text-decoration:none;color:var(--white);font-weight:700;font-size:1.375rem;letter-spacing:-0.02em; }
+        .logo { display:flex;align-items:center;gap:0.625rem;text-decoration:none;color:var(--white);font-weight:700;font-size:1.5rem;letter-spacing:-0.02em; }
         .nav-links { display:flex;align-items:center;gap:2.25rem; }
         .nav-link { color:var(--gray-400);text-decoration:none;font-weight:500;font-size:0.875rem;transition:color 0.2s; }
         .nav-link:hover { color:var(--white); }
-        .nav-pill { background:var(--red);color:var(--white);padding:0.5rem 1.25rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:0.85rem;transition:all 0.2s; }
-        .nav-pill:hover { background:#d44e46;transform:translateY(-1px); }
+        .nav-pill { background:var(--red-btn);color:#fff;padding:0.5rem 1.25rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:0.875rem;transition:all 0.2s; }
+        .nav-pill:hover { background:var(--red-btn-hover);transform:translateY(-1px); }
         .dropdown { position:relative; }
         .dropdown-toggle { color:var(--gray-400);font-weight:500;font-size:0.875rem;display:inline-flex;align-items:center;gap:0.35rem;background:transparent;border:none;cursor:pointer;font:inherit; }
         .dropdown-toggle:hover { color:var(--white); }
@@ -61,19 +80,19 @@
         .dropdown.open .dropdown-menu { display:block; }
         .dropdown-item { display:block;padding:0.625rem 0.875rem;border-radius:6px;color:var(--gray-400);text-decoration:none; }
         .dropdown-item:hover { background:rgba(255,255,255,0.05);color:var(--white); }
-        .di-title { font-size:0.85rem;font-weight:600;color:var(--white);margin-bottom:2px; }
+        .di-title { font-size:0.875rem;font-weight:600;color:var(--white);margin-bottom:2px; }
         .di-sub { font-size:0.75rem;color:var(--gray-500); }
         .mobile-menu-btn { display:none;background:none;border:none;color:var(--white);cursor:pointer;padding:0.5rem; }
         .mobile-menu { display:none;position:fixed;top:68px;left:0;right:0;background:#0d0d0d;border-top:1px solid var(--border);z-index:999;max-height:calc(100vh - 68px);overflow-y:auto; }
         .mobile-menu.open { display:block; }
         .mobile-menu-inner { padding:1rem 2rem 1.5rem; }
-        .mobile-menu a { display:block;padding:0.7rem 0;color:var(--gray-400);text-decoration:none;font-weight:500;font-size:0.9rem;border-bottom:1px solid var(--border); }
+        .mobile-menu a { display:block;padding:0.7rem 0;color:var(--gray-400);text-decoration:none;font-weight:500;font-size:0.875rem;border-bottom:1px solid var(--border); }
         .mobile-menu a:hover { color:var(--white); }
-        .mob-section { font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray-500);padding:1rem 0 0.25rem; }
-        .mob-cta { background:var(--red);color:var(--white) !important;border-radius:6px;padding:0.7rem 1rem;text-align:center;margin-top:0.75rem;font-weight:600;border-bottom:none !important; }
+        .mob-section { font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray-500);padding:1rem 0 0.25rem; }
+        .mob-cta { background:var(--red-btn);color:#fff !important;border-radius:6px;padding:0.7rem 1rem;text-align:center;margin-top:0.75rem;font-weight:600;border-bottom:none !important; }
 
         /* SHARED SECTION FURNITURE */
-        .section-eyebrow { display:inline-flex;align-items:center;gap:0.5rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-3);margin-bottom:0.875rem; }
+        .section-eyebrow { display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-3);margin-bottom:0.875rem; }
         .section-title { font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-0.03em;line-height:1.12;margin-bottom:1rem; }
         .section-sub { font-size:1rem;color:var(--gray-400);line-height:1.7;max-width:620px; }
         .section-header { margin-bottom:3rem; }
@@ -97,16 +116,16 @@
         .hero-logo-mark img { width:clamp(320px,34vw,560px);height:auto;opacity:0.06; }
         @media (max-width:900px) { .hero-logo-mark { display:none; } }
         .hero-inner { max-width:760px;margin-bottom:3.25rem;min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start; }
-        .eyebrow { display:inline-flex;align-items:center;gap:0.5rem;background:var(--red-dim);border:1px solid rgba(232,93,84,0.25);color:var(--red);padding:0.35rem 0.875rem;border-radius:999px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.5rem; }
+        .eyebrow { display:inline-flex;align-items:center;gap:0.5rem;background:var(--red-dim);border:1px solid rgba(232,93,84,0.25);color:var(--red);padding:0.35rem 0.875rem;border-radius:999px;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.5rem; }
         .eyebrow-dot { width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 2s infinite; }
         @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
         h1 { font-size:clamp(2.6rem,6vw,5rem);font-weight:800;line-height:1.02;letter-spacing:-0.038em;margin-bottom:1.35rem;text-wrap:balance; }
         .red { color:var(--red); }
         .cyan { color:var(--cyan); }
-        .hero-sub { font-size:1.1rem;color:var(--gray-400);line-height:1.65;max-width:600px; }
+        .hero-sub { font-size:1.125rem;color:var(--gray-400);line-height:1.65;max-width:600px; }
 
         /* THE FORK — the first decision a visitor makes */
-        .fork-label { font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray-500);margin-bottom:1.1rem;display:block; }
+        .fork-label { font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray-500);margin-bottom:1.1rem;display:block; }
         .fork { display:grid;grid-template-columns:1fr 1fr;gap:1.5rem; }
         .fork-card { position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2.25rem 2rem;overflow:hidden;transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;display:flex;flex-direction:column; }
         .fork-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px; }
@@ -114,24 +133,24 @@
         .fork-card.shield::before { background:linear-gradient(90deg,var(--cyan),rgba(34,211,238,0)); }
         .fork-card.forge:hover { border-color:rgba(232,93,84,0.45);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,0.5),0 0 40px var(--red-glow); }
         .fork-card.shield:hover { border-color:rgba(34,211,238,0.45);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,0.5),0 0 40px var(--cyan-glow); }
-        .fork-audience { font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.11em;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem; }
+        .fork-audience { font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.11em;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem; }
         .fork-card.forge .fork-audience { color:var(--red); }
         .fork-card.shield .fork-audience { color:var(--cyan); }
-        .fork-status { font-size:0.62rem;font-weight:600;letter-spacing:0.06em;padding:0.15rem 0.5rem;border-radius:999px;text-transform:uppercase; }
+        .fork-status { font-size:0.75rem;font-weight:600;letter-spacing:0.06em;padding:0.15rem 0.5rem;border-radius:999px;text-transform:uppercase; }
         .fork-card.forge .fork-status { background:var(--red-dim);color:var(--red);border:1px solid rgba(232,93,84,0.25); }
         .fork-card.shield .fork-status { background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(34,211,238,0.25); }
-        .fork-name { font-size:1.85rem;font-weight:800;letter-spacing:-0.025em;margin-bottom:0.15rem; }
-        .fork-expand { font-size:0.72rem;color:var(--gray-500);font-family:var(--mono);margin-bottom:1rem; }
-        .fork-value { font-size:0.95rem;color:var(--gray-400);line-height:1.65;margin-bottom:1.5rem; }
+        .fork-name { font-size:1.75rem;font-weight:800;letter-spacing:-0.025em;margin-bottom:0.15rem; }
+        .fork-expand { font-size:0.75rem;color:var(--gray-500);font-family:var(--mono);margin-bottom:1rem; }
+        .fork-value { font-size:0.9375rem;color:var(--gray-400);line-height:1.65;margin-bottom:1.5rem; }
         .fork-points { list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.85rem; }
-        .fork-points li { font-size:0.84rem;color:var(--gray-400);display:flex;align-items:flex-start;gap:0.55rem;line-height:1.5; }
+        .fork-points li { font-size:0.8125rem;color:var(--gray-400);display:flex;align-items:flex-start;gap:0.55rem;line-height:1.5; }
         .fork-points li::before { content:'';width:5px;height:5px;border-radius:50%;margin-top:0.52rem;flex-shrink:0; }
         .fork-card.forge .fork-points li::before { background:var(--red); }
         .fork-card.shield .fork-points li::before { background:var(--cyan); }
         .fork-actions { display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;margin-top:auto; }
-        .btn { padding:0.85rem 1.75rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.45rem;border:1px solid transparent;cursor:pointer; }
-        .btn-forge { background:var(--red);color:var(--white); }
-        .btn-forge:hover { background:#d44e46;transform:translateY(-2px);box-shadow:0 6px 24px var(--red-glow); }
+        .btn { padding:0.85rem 1.75rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9375rem;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.45rem;border:1px solid transparent;cursor:pointer; }
+        .btn-forge { background:var(--red-btn);color:#fff; }
+        .btn-forge:hover { background:var(--red-btn-hover);transform:translateY(-2px);box-shadow:0 6px 24px var(--red-glow); }
         .btn-shield { background:var(--cyan);color:#04202a; }
         .btn-shield:hover { background:#4dddf0;transform:translateY(-2px);box-shadow:0 6px 24px var(--cyan-glow); }
         .btn-ghost { background:transparent;color:var(--white);border-color:var(--border-h); }
@@ -142,7 +161,7 @@
 
         /* TRUST STRIP + SOC 2 BADGE */
         .backed-by { border-bottom:1px solid var(--border);background:var(--bg);padding:2.25rem 0 2rem; }
-        .backed-by-label { text-align:center;font-size:1.05rem;font-weight:600;letter-spacing:-0.01em;color:var(--gray-400);
+        .backed-by-label { text-align:center;font-size:1rem;font-weight:600;letter-spacing:-0.01em;color:var(--gray-400);
             max-width:36rem;margin:0 auto 1.5rem;padding:0 1.5rem;line-height:1.4; }
         .backed-by-row { display:flex;align-items:center;justify-content:center;gap:3.5rem;flex-wrap:wrap;padding:0 1.75rem; }
         .backed-by-row { gap:1.25rem; }
@@ -156,11 +175,11 @@
         .trust-strip { border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface-2);padding:1.75rem 0; }
         .trust-inner { display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap; }
         .soc2-badge { display:inline-flex;align-items:center;gap:0.9rem;background:var(--surface);border:1px solid var(--border-h);border-radius:12px;padding:0.85rem 1.25rem;flex-shrink:0; }
-        .soc2-title { font-size:0.86rem;font-weight:700;color:var(--white);letter-spacing:-0.01em;line-height:1.3; }
-        .soc2-sub { font-size:0.68rem;color:var(--text-3);margin-top:3px;font-family:var(--mono);letter-spacing:-0.01em; }
+        .soc2-title { font-size:0.875rem;font-weight:700;color:var(--white);letter-spacing:-0.01em;line-height:1.3; }
+        .soc2-sub { font-size:0.75rem;color:var(--text-3);margin-top:3px;font-family:var(--mono);letter-spacing:-0.01em; }
         .trust-items { display:flex;gap:2rem;flex-wrap:wrap; }
-        .trust-item { display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;color:var(--gray-400); }
-        .trust-item i { color:var(--text-3);font-size:0.8rem; }
+        .trust-item { display:flex;align-items:center;gap:0.5rem;font-size:0.8125rem;color:var(--gray-400); }
+        .trust-item i { color:var(--text-3);font-size:0.8125rem; }
 
         /* PRODUCT TRACK SECTIONS */
         .track { padding:5.5rem 0;position:relative; }
@@ -168,7 +187,7 @@
         .track-gap { background:var(--surface);border-top:1px solid var(--border); }
         .track-shield { background:var(--surface);border-top:1px solid var(--border); }
         .track-gap .track-tag { background:var(--red-dim);border:1px solid rgba(232,93,84,0.25);color:var(--red); }
-        .track-tag { display:inline-flex;align-items:center;gap:0.55rem;padding:0.4rem 0.9rem;border-radius:999px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem; }
+        .track-tag { display:inline-flex;align-items:center;gap:0.55rem;padding:0.4rem 0.9rem;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem; }
         .track-forge .track-tag { background:var(--red-dim);border:1px solid rgba(232,93,84,0.25);color:var(--red); }
         .track-shield .track-tag { background:var(--cyan-dim);border:1px solid rgba(34,211,238,0.25);color:var(--cyan); }
 
@@ -178,44 +197,68 @@
         .track-gap .section-header .section-eyebrow { display:flex;margin-top:0.9rem;margin-bottom:0.7rem; }
 
         /* DIFFERENTIATOR */
-        .diff-label { font-family:var(--mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;
+        .diff-label { font-family:var(--mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
                       color:var(--gray-500);margin-top:3rem;margin-bottom:1.1rem; }
-        .diff-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1rem; }
+        .diff-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:1rem; }
+        /* ── "How it works" flow diagram ── */
+        .flow { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:2.5rem; margin-top:3rem; }
+        .flow-stage { position:relative; background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
+                      padding:1.5rem 1.4rem; display:flex; flex-direction:column; gap:0.5rem; }
+        .flow-stage:not(:last-child)::after { content:'→'; position:absolute; right:-1.85rem; top:50%; transform:translateY(-50%);
+                      color:var(--red); font-size:1.25rem; }
+        .flow-stage-govern { border-color:rgba(232,93,84,0.45); background:rgba(232,93,84,0.06); }
+        .flow-step { font-family:var(--mono); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--red); }
+        .flow-title { font-size:1.125rem; font-weight:700; color:var(--white); }
+        .flow-body { font-size:0.875rem; line-height:1.6; color:var(--gray-400); }
+        .flow-chips { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.2rem; }
+        .flow-chips span { font-family:var(--mono); font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase;
+                           padding:0.3rem 0.55rem; border-radius:6px; border:1px solid rgba(232,93,84,0.45); color:var(--white); }
+        .flow-foot { font-family:var(--mono); font-size:0.75rem; color:var(--text-3); margin-top:1.25rem; letter-spacing:0.04em; }
+        @media(max-width:768px){
+            .flow { grid-template-columns:1fr; gap:2.25rem; }
+            .flow-stage:not(:last-child)::after { content:'↓'; right:auto; left:50%; top:auto; bottom:-1.85rem; transform:translateX(-50%); }
+        }
+        /* Homepage :root redeclares the dark tokens after theme.css, so light mode needs explicit values. */
+        [data-theme="light"] .flow-stage { background:#FFFFFF; border-color:rgba(0,0,0,0.1); }
+        [data-theme="light"] .flow-stage-govern { background:#FDF3F2; border-color:rgba(179,54,42,0.4); }
+        [data-theme="light"] .flow-title, [data-theme="light"] .flow-chips span { color:#0A0A0A; }
+        [data-theme="light"] .flow-body { color:#4B5563; }
+
         /* surface-2 so the cards read against the section's --surface ground */
         .diff-card { background:var(--surface-2);border:1px solid var(--border);border-radius:14px;
                      padding:1.5rem 1.35rem;transition:border-color 0.25s; }
         .diff-card:hover { border-color:var(--border-h); }
-        .diff-card h4 { font-size:0.93rem;font-weight:700;margin-bottom:0.6rem;display:flex;align-items:flex-start;
+        .diff-card h4 { font-size:0.9375rem;font-weight:700;margin-bottom:0.6rem;display:flex;align-items:flex-start;
                         gap:0.55rem;letter-spacing:-0.015em;line-height:1.35;text-wrap:balance; }
-        .diff-card h4 i { color:var(--red);font-size:0.85rem;margin-top:3px;flex-shrink:0; }
-        .diff-card p { font-size:0.83rem;color:var(--text-3);line-height:1.6; }
+        .diff-card h4 i { color:var(--red);font-size:0.875rem;margin-top:3px;flex-shrink:0; }
+        .diff-card p { font-size:0.8125rem;color:var(--text-3);line-height:1.6; }
 
         /* PRICING */
         .pricing { padding:5.5rem 0;background:var(--surface-2);border-top:1px solid var(--border); }
         .price-card { max-width:760px;margin:2.5rem auto 0;background:var(--surface);border:1px solid var(--border-h);border-radius:16px;padding:2.75rem 2.5rem;text-align:center;position:relative;overflow:hidden; }
         .price-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(232,93,84,0),var(--red),rgba(232,93,84,0)); }
         .price-card h3 { font-size:1.5rem;font-weight:800;letter-spacing:-0.025em;margin-bottom:0.75rem; }
-        .price-card > p { font-size:0.94rem;color:var(--gray-400);line-height:1.7;max-width:520px;margin:0 auto 2rem; }
+        .price-card > p { font-size:0.9375rem;color:var(--gray-400);line-height:1.7;max-width:520px;margin:0 auto 2rem; }
         .price-factors { display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.25rem;text-align:left; }
         .price-factor { background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.2rem; }
-        .price-factor .pf-title { font-size:0.82rem;font-weight:700;margin-bottom:0.3rem; }
-        .price-factor .pf-sub { font-size:0.76rem;color:var(--text-3);line-height:1.55; }
+        .price-factor .pf-title { font-size:0.8125rem;font-weight:700;margin-bottom:0.3rem; }
+        .price-factor .pf-sub { font-size:0.75rem;color:var(--text-3);line-height:1.55; }
         .price-included { display:flex;flex-wrap:wrap;gap:0.55rem;justify-content:center;margin-bottom:2.25rem; }
         .pi-chip { font-size:0.75rem;color:var(--gray-400);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:0.35rem 0.8rem;display:inline-flex;align-items:center;gap:0.4rem; }
-        .pi-chip i { color:var(--red);font-size:0.7rem; }
+        .pi-chip i { color:var(--red);font-size:0.75rem; }
 
         /* FAQ — native <details> so it is keyboard-accessible and works
            without JavaScript. No accordion library. */
         .faq { padding:5.5rem 0;border-top:1px solid var(--border); }
         .faq-grid { display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.6fr);gap:4rem;align-items:start; }
         .faq-title { font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;letter-spacing:-0.035em;line-height:1.06;text-wrap:balance; }
-        .faq-aside { font-size:0.88rem;color:var(--text-3);line-height:1.7;margin-top:1.25rem; }
+        .faq-aside { font-size:0.875rem;color:var(--text-3);line-height:1.7;margin-top:1.25rem; }
         .faq-aside a { color:var(--red);text-decoration:none;border-bottom:1px solid rgba(232,93,84,0.35); }
         .faq-aside a:hover { border-bottom-color:var(--red); }
         .faq-list { border-top:1px solid var(--border); }
         .faq-item { border-bottom:1px solid var(--border); }
         .faq-item summary { list-style:none;cursor:pointer;padding:1.35rem 2.5rem 1.35rem 0;position:relative;
-                            font-size:1.02rem;font-weight:650;letter-spacing:-0.015em;line-height:1.4;
+                            font-size:1rem;font-weight:650;letter-spacing:-0.015em;line-height:1.4;
                             color:var(--white);transition:color 0.2s; }
         .faq-item summary::-webkit-details-marker { display:none; }
         .faq-item summary:hover { color:var(--red); }
@@ -225,37 +268,38 @@
                                    transform:rotate(45deg);transition:transform 0.25s,border-color 0.2s; }
         .faq-item[open] summary::after { transform:rotate(-135deg);border-color:var(--red); }
         .faq-item[open] summary { color:var(--red); }
-        .faq-answer { padding:0 2.5rem 1.6rem 0;font-size:0.92rem;color:var(--gray-400);line-height:1.75;max-width:62ch; }
+        .faq-answer { padding:0 2.5rem 1.6rem 0;font-size:0.9375rem;color:var(--gray-400);line-height:1.75;max-width:62ch; }
         .faq-answer p + p { margin-top:0.85rem; }
         .faq-answer strong { color:var(--white);font-weight:600; }
+        .faq-answer a { color:var(--red); }
 
         /* MISSION */
         .mission { padding:5.5rem 0; }
         .mission-inner { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center; }
         .mission h2 { font-size:clamp(1.75rem,3vw,2.25rem);font-weight:800;letter-spacing:-0.025em;margin-bottom:1rem; }
-        .mission p { font-size:0.95rem;color:var(--gray-400);line-height:1.75; }
+        .mission p { font-size:0.9375rem;color:var(--gray-400);line-height:1.75; }
         .mission-stats { display:grid;grid-template-columns:repeat(2,1fr);gap:1rem; }
         .m-stat { background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:1.25rem; }
         .m-stat-num { font-size:2rem;font-weight:700;color:var(--white);letter-spacing:-0.02em; }
-        .m-stat-label { font-size:0.8rem;color:var(--text-3);margin-top:3px;line-height:1.45; }
+        .m-stat-label { font-size:0.8125rem;color:var(--text-3);margin-top:3px;line-height:1.45; }
 
         /* FINAL CTA */
         .final-cta { padding:5rem 0;border-top:1px solid var(--border);text-align:center; }
         .final-cta h2 { font-size:clamp(1.6rem,2.8vw,2.1rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:0.9rem; }
-        .final-cta p { font-size:0.95rem;color:var(--gray-400);max-width:520px;margin:0 auto 2rem;line-height:1.7; }
+        .final-cta p { font-size:0.9375rem;color:var(--gray-400);max-width:520px;margin:0 auto 2rem;line-height:1.7; }
         .final-actions { display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap; }
 
         /* FOOTER */
         .footer { padding:3rem 0 1.5rem;border-top:1px solid var(--border); }
         .footer-top { display:grid;grid-template-columns:280px 1fr;gap:4rem;margin-bottom:2.5rem; }
         .footer-logo { display:flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gray-400);font-weight:700;font-size:1rem;margin-bottom:0.875rem; }
-        .footer-tagline { font-size:0.8rem;color:var(--text-3);line-height:1.6; }
+        .footer-tagline { font-size:0.8125rem;color:var(--text-3);line-height:1.6; }
         .footer-cols { display:grid;grid-template-columns:repeat(4,1fr);gap:2rem; }
-        .footer-col-title { font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);margin-bottom:0.875rem; }
+        .footer-col-title { font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);margin-bottom:0.875rem; }
         .footer-col { display:flex;flex-direction:column;gap:0.5rem; }
-        .footer-link { color:var(--text-3);text-decoration:none;font-size:0.825rem;transition:color 0.2s; }
+        .footer-link { color:var(--text-3);text-decoration:none;font-size:0.8125rem;transition:color 0.2s; }
         .footer-link:hover { color:var(--white); }
-        .footer-bottom { display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid var(--border);font-size:0.8rem;color:var(--gray-500);gap:1rem;flex-wrap:wrap; }
+        .footer-bottom { display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid var(--border);font-size:0.8125rem;color:var(--gray-500);gap:1rem;flex-wrap:wrap; }
 
         @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
         .fade-in { animation:fadeUp 0.7s ease-out both; }
@@ -293,7 +337,7 @@
         }
         @media(max-width:480px){
             .header .container{padding:0 0.875rem;}
-            h1{font-size:2.1rem;}
+            h1{font-size:2rem;}
             .footer-cols{grid-template-columns:1fr;}
             .soc2-badge{padding:0.75rem 1rem;}
         }
@@ -302,16 +346,16 @@
         .footer-utility { display:flex;justify-content:space-between;align-items:center;gap:1.5rem 2rem;
                           flex-wrap:wrap;padding:1.35rem 0;border-top:1px solid var(--border); }
         .fu-left, .fu-right { display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap; }
-        .fu-label { font-size:0.76rem;color:var(--pf-text);margin-left:0.4rem; }
+        .fu-label { font-size:0.75rem;color:var(--pf-text);margin-left:0.4rem; }
         .fu-ai { display:inline-flex;gap:0.4rem;flex-wrap:wrap; }
-        .fu-chip { display:inline-flex;align-items:center;gap:0.35rem;font-size:0.74rem;font-weight:500;
+        .fu-chip { display:inline-flex;align-items:center;gap:0.35rem;font-size:0.75rem;font-weight:500;
                    color:var(--pf-text);text-decoration:none;border:1px solid var(--border);
                    background:rgba(255,255,255,0.02);border-radius:6px;padding:0.3rem 0.6rem;
                    transition:color 0.2s,border-color 0.2s,background 0.2s; }
         .fu-chip:hover { color:var(--white);border-color:var(--border-h);background:rgba(255,255,255,0.05); }
         .fu-chip svg { opacity:0.75;flex-shrink:0; }
-        .fu-mono { font-family:var(--mono,ui-monospace,monospace);letter-spacing:0.06em;font-size:0.68rem; }
-        .fu-trust { display:inline-flex;align-items:center;gap:0.4rem;font-size:0.72rem;color:var(--pf-text);
+        .fu-mono { font-family:var(--mono,ui-monospace,monospace);letter-spacing:0.06em;font-size:0.75rem; }
+        .fu-trust { display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--pf-text);
                     border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.65rem;white-space:nowrap; }
         .fu-trust svg { color:var(--red);opacity:0.9;flex-shrink:0; }
         .fu-cap { color:var(--gray-500); }
@@ -488,13 +532,11 @@
                 </p>
                 <ul class="fork-points">
                     <li>Find shadow AI your perimeter never sees — including local models on developer machines</li>
-                    <li>Full interaction graph: human to agent, agent to agent, agent to tool</li>
                     <li>Inline enforcement, DLP and human-in-the-loop approvals</li>
-                    <li>21 regulatory frameworks, audit evidence out of the box</li>
                 </ul>
                 <div class="fork-actions">
                     <a href="contact.html?product=forge" class="btn btn-forge">
-                        Request a demo <i class="fa-solid fa-arrow-right fa-xs"></i>
+                        Request Access <i class="fa-solid fa-arrow-right fa-xs"></i>
                     </a>
                     <a href="forge/index.html" class="btn btn-ghost">Explore Privify FORGE</a>
                 </div>
@@ -515,8 +557,6 @@
                 <ul class="fork-points">
                     <li>Opt out of AI training datasets</li>
                     <li>See which services are harvesting your data</li>
-                    <li>Earn rewards when your data is licensed ethically</li>
-                    <li>Works with Google, LinkedIn, Amazon and more</li>
                 </ul>
                 <div class="fork-actions">
                     <a href="shield/index.html#waitlist" class="btn btn-shield">
@@ -562,7 +602,7 @@
 
             <div class="trust-items">
                 <div class="trust-item"><i class="fa-solid fa-server"></i> Self-hosted deployment available</div>
-                <div class="trust-item"><i class="fa-solid fa-lock"></i> Your data never leaves your network</div>
+                <div class="trust-item"><i class="fa-solid fa-lock"></i> Self-hosted data stays in your network</div>
                 <div class="trust-item"><i class="fa-solid fa-code"></i> API-first</div>
             </div>
 
@@ -580,10 +620,8 @@
             <div class="section-eyebrow">Why not just use a gateway?</div>
             <h2 class="section-title">The agents your gateway will never see</h2>
             <p class="section-sub">
-                An MCP gateway only sees traffic that chooses to speak MCP. Local models, direct API calls, and
-                an employee pasting into a chat window all reach the internet without ever routing through
-                one — and that's exactly where AI risk actually shows up. Privify FORGE runs on the endpoint,
-                where the agent actually executes, so it catches all three.
+                An MCP gateway only sees traffic that chooses to speak MCP. Local models, direct API calls and
+                browser AI never route through one. Privify FORGE runs on the endpoint, so it catches all three.
             </p>
             <a href="forge/index.html#coverage" class="btn btn-forge" style="margin-top:1.5rem;display:inline-flex;">
                 See the full coverage map <i class="fa-solid fa-arrow-right fa-xs"></i>
@@ -596,20 +634,12 @@
         <div class="diff-label">What that gap costs you</div>
         <div class="diff-grid">
             <div class="diff-card">
-                <h4><i class="fa-solid fa-file-shield"></i> Shadow AI you can't attest to</h4>
-                <p>A control you cannot evidence will not survive an audit — and no one can evidence a model they never knew was running.</p>
-            </div>
-            <div class="diff-card">
                 <h4><i class="fa-solid fa-chart-pie"></i> Coverage numbers that flatter you</h4>
                 <p>A gateway can only report the traffic that reached it, so the gap never appears in the percentage you take to the board.</p>
             </div>
             <div class="diff-card">
                 <h4><i class="fa-solid fa-hand"></i> Detection is not prevention</h4>
                 <p>Auditors separate a control that stops an action from a log that records one — only one of them satisfies a preventive requirement.</p>
-            </div>
-            <div class="diff-card">
-                <h4><i class="fa-solid fa-user-shield"></i> Your largest exposure is human</h4>
-                <p>Most AI incidents begin with an employee and a chat window, not an autonomous agent — the same policy has to reach both.</p>
             </div>
         </div>
 
@@ -632,6 +662,28 @@
                 See how each stage works <i class="fa-solid fa-arrow-right fa-xs"></i>
             </a>
         </div>
+
+        <!-- Flow diagram: the three stages as an ordered list (read in order by screen
+             readers). Claims mirror llms.txt: 4 host probes, interaction graph, inline
+             decisions. Probes deliberately not named here. -->
+        <ol class="flow" aria-label="How Privify FORGE works, in three stages">
+            <li class="flow-stage">
+                <span class="flow-step">01 &middot; Discover</span>
+                <span class="flow-title">4 host probes</span>
+                <span class="flow-body">Find every agent, sanctioned or shadow, including local models and direct API calls.</span>
+            </li>
+            <li class="flow-stage">
+                <span class="flow-step">02 &middot; Observe</span>
+                <span class="flow-title">Interaction graph</span>
+                <span class="flow-body">Every call becomes a hop you can trace: human to agent, agent to agent, agent to tool.</span>
+            </li>
+            <li class="flow-stage flow-stage-govern">
+                <span class="flow-step">03 &middot; Govern</span>
+                <span class="flow-title">Inline policy decision</span>
+                <span class="flow-chips"><span>Block</span><span>Redact</span><span>Flag</span><span>Pause</span></span>
+            </li>
+        </ol>
+        <p class="flow-foot">Runs in your environment &middot; events export to your SIEM</p>
 
     </div>
 </section>
@@ -837,9 +889,9 @@
         </p>
         <div class="final-actions">
             <a href="contact.html?product=forge&amp;intent=demo" class="btn btn-forge">
-                Request a demo <i class="fa-solid fa-arrow-right fa-xs"></i>
+                Request Access <i class="fa-solid fa-arrow-right fa-xs"></i>
             </a>
-            <a href="forge/demo/index.html" class="btn btn-ghost">&#9654; Try the interactive demo</a>
+            <a href="forge/demo/index.html" class="btn btn-ghost">&#9654; Try Interactive Demo</a>
         </div>
     </div>
 </section>
@@ -908,7 +960,7 @@
         </div>
         <div class="footer-bottom">
             <span>© 2026 Privify Inc. All rights reserved.</span>
-            <span style="font-size:0.75rem;color:var(--gray-800)">Privify is not SOC 2 certified. Security practices are aligned with the Trust Services Criteria.</span>
+            <span style="font-size:0.75rem;color:var(--text-3)">Privify is not SOC 2 certified. Security practices are aligned with the Trust Services Criteria.</span>
         </div>
     </div>
 </footer>
@@ -926,15 +978,26 @@
 (function introSplash(){
     const splash = document.getElementById('introSplash');
     if (!splash) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || document.documentElement.classList.contains('intro-seen')) { splash.remove(); return; }
+    // Play once per browser session; later homepage visits skip straight to content.
+    try { sessionStorage.setItem('privifyIntroSeen', '1'); } catch (e) { /* storage blocked: splash just plays */ }
     document.body.classList.add('intro-active');
-    setTimeout(() => {
+    let done = false;
+    const SKIP_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    function finish() {
+        if (done) return;
+        done = true;
+        SKIP_EVENTS.forEach(ev => window.removeEventListener(ev, finish));
         splash.classList.add('hide');
         setTimeout(() => {
             splash.remove();
             document.body.classList.remove('intro-active');
-        }, 700);
-    }, 3400);
+        }, 350);
+    }
+    // Any interaction skips the rest of the animation.
+    SKIP_EVENTS.forEach(ev => window.addEventListener(ev, finish, { passive: true }));
+    setTimeout(finish, 3400);
 })();
 
 /*  HERO DISCOVERY FIELD
