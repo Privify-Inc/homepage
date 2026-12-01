@@ -1418,13 +1418,13 @@
                 <div class="dash-dots"><div class="dash-dot r"></div><div class="dash-dot y"></div><div class="dash-dot g"></div></div>
                 <div class="dash-url">privify.io — Privify FORGE</div>
             </div>
-            <!-- Real capture, not a mock: infra/scripts/capture.py in the Privify FORGE repo,
-                 logged into the live deployment with the API key. Re-run it and swap
+            <!-- Real capture, not a mock: a running Privify FORGE (current build) loaded with synthetic demo
+                 data for a fictional company, so no customer or employee data appears. Re-capture and swap
                  this file whenever the dashboard changes meaningfully. -->
-            <img class="dash-screenshot" src="screenshots/dashboard.png" alt="The Privify Forge dashboard showing active agents, policy violations, event volume, tracked participants and the live event feed" loading="lazy" width="1920" height="1200">
+            <img class="dash-screenshot" src="screenshots/dashboard.png" alt="The Privify FORGE Home page: a Needs your attention list of critical and high items, then cards for AI agents discovered, activity, policy violations, MCP servers and approvals" loading="lazy" width="1920" height="1200">
         </div>
-        <p class="live-cap-intro">Four panels, captured directly from a running deployment &mdash; not a mockup.</p>
-        <!-- Real captures: infra/scripts/capture.py in the Privify FORGE repo. Re-capture and swap
+        <p class="live-cap-intro">Four panels, captured from a running Privify FORGE with sample data &mdash; not a mockup.</p>
+        <!-- Real captures of a running Privify FORGE loaded with synthetic demo data. Re-capture and swap
              the four GIFs in screenshots/ whenever the underlying panel changes meaningfully. -->
         <div class="live-cap-row fade-in">
             <div class="live-cap-text">
@@ -1432,7 +1432,7 @@
                 <p>Browser sessions, the CLI proxy, tool calls, file probes — one event stream. Every match carries its confidence score and where it was caught, so a security review is a filter, not an investigation.</p>
             </div>
             <div class="live-cap-media">
-                <img src="screenshots/logs.gif" alt="Event Logs panel filtering down to one match type, then opening its detail" loading="lazy" width="900" height="563">
+                <img src="screenshots/logs.gif" alt="Event Logs heat map regrouped by event type, narrowed to violations only, then opening the events behind one square" loading="lazy" width="900" height="563">
             </div>
         </div>
 
@@ -1442,17 +1442,17 @@
                 <p>SOC 2, GDPR, HIPAA, the EU AI Act, ISO 42001 — switch frameworks and the same underlying evidence re-maps to the controls that framework actually asks for, article by article.</p>
             </div>
             <div class="live-cap-media">
-                <img src="screenshots/compliance.gif" alt="Compliance panel switching between SOC 2, GDPR and other frameworks, each showing control-level coverage" loading="lazy" width="900" height="563">
+                <img src="screenshots/compliance.gif" alt="Trust Center switching between DORA, NIST AI RMF, India DPDP and the Colorado AI Act, each showing control-level coverage" loading="lazy" width="900" height="563">
             </div>
         </div>
 
         <div class="live-cap-row fade-in delay-2">
             <div class="live-cap-text">
                 <h3>The full delegation chain, down to the step that got blocked</h3>
-                <p>The graph shows every hop of a delegation chain, and the detail pane shows exactly why one step was refused.</p>
+                <p>The graph shows every hop of a delegation chain, with the step that broke policy marked, and the detail pane shows exactly why it was flagged.</p>
             </div>
             <div class="live-cap-media">
-                <img src="screenshots/interactions.gif" alt="Interactions panel selecting a session, revealing the interaction graph and a blocked tool call's detail" loading="lazy" width="900" height="563">
+                <img src="screenshots/interactions.gif" alt="Traces panel selecting a session and showing its tree of agent hand-offs and tool calls, with one policy-violating step highlighted and opened" loading="lazy" width="900" height="563">
             </div>
         </div>
 
@@ -1462,7 +1462,7 @@
                 <p>No spreadsheet of hostnames — a live topology grouped by subnet, so "what's running in production" and "what's on someone's laptop" are visibly different questions.</p>
             </div>
             <div class="live-cap-media">
-                <img src="screenshots/topology.gif" alt="Network Topology view showing endpoints grouped into subnets around the Privify Forge management server" loading="lazy" width="900" height="563">
+                <img src="screenshots/topology.gif" alt="Coverage view showing machines grouped by subnet, with the people and AI activity on each and violation counts" loading="lazy" width="900" height="563">
             </div>
         </div>
     </div>
