@@ -12,6 +12,8 @@ models without consent or compensation. Privify builds the control layer for bot
 
 ## Privify FORGE — AI agent governance for enterprises
 
+Category: agentic AI governance (also described as AI agent governance and shadow AI discovery).
+
 Status: early access.
 
 Privify FORGE discovers every AI agent running in an environment, traces what each one does, and
@@ -23,7 +25,7 @@ enforces policy in real time. Three stages:
   for model weights and agent configs on disk. No self-reporting, no allowlist to maintain.
 - **Observe** — every call becomes a node in an interaction graph (human to agent, agent to
   agent, agent to tool), with full trace replay, per-agent cost and token attribution, and
-  export to 11 SIEM platforms in CEF, LEEF, STIX 2.1 and ECS.
+  export to 17 SIEM platforms in CEF, LEEF, STIX 2.1 and ECS.
 - **Govern** — 12 DLP patterns and 10 threat signatures scanned in real time, inline blocking
   on Windows, macOS and Linux, plus a human-in-the-loop approval queue for high-risk actions.
   On Windows, enforcement additionally runs in the OS network stack via a kernel driver,
