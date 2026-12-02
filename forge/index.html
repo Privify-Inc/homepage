@@ -1056,7 +1056,7 @@
       "name": "How does evidence reach our SIEM and auditors?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Events forward automatically to 17 SIEM platforms, including Splunk, Microsoft Sentinel and QRadar, in CEF, LEEF, ECS or STIX 2.1. Each event carries who acted, what was touched, and which policy decided. The same events map to controls across 21 regulatory frameworks, so one interaction can serve your GDPR, EU AI Act and SOC 2 reporting without a separate evidence hunt."
+        "text": "Events forward automatically to 17 SIEM platforms, including Splunk, Microsoft Sentinel and QRadar, in CEF, LEEF, ECS or STIX 2.1. Each event carries who acted, what was touched, and which policy decided. The same events map to controls across 22 regulatory frameworks, so one interaction can serve your GDPR, EU AI Act and SOC 2 reporting without a separate evidence hunt."
       }
     }
   ]
@@ -1143,7 +1143,7 @@
             </div>
             <div class="hero-stats fade-in delay-4">
                 <!-- Counts verified against core_engine: _SEED_PROVIDERS (116),
-                     compliance.py FRAMEWORKS (21), forge-codebook.yaml event_types (22),
+                     compliance.py FRAMEWORKS (22), forge-codebook.yaml event_types (22),
                      /siem/supported platforms (17). DLP/threat-signature counts are
                      deliberately not shown as a stat here — see "configurable DLP engine"
                      language elsewhere on this page and forge-context.md §31. -->
@@ -1282,7 +1282,7 @@
                 <p>Stop bad things before they complete. Policy evaluation on every interaction, mid-flight intervention, human approval gates, and quality SLAs.</p>
                 <ul class="pillar-features">
                     <li>Policy engine: condition DSL, simulation mode, versioned rules</li>
-                    <li>Configurable DLP engine: SSN, PHI, API keys, and more</li>
+                    <li>A small configurable DLP engine</li>
                     <li>Inline intervention: BLOCK, REDACT, FLAG or PAUSE before the response reaches its destination</li>
                     <li>AI firewall: configurable threat signatures covering the OWASP LLM Top 10</li>
                     <li>Human-in-the-loop: pause any interaction for approval</li>
@@ -1513,7 +1513,7 @@
                     <tr>
                         <td class="cmp-cap">Compliance frameworks</td>
                         <td class="cmp-others"><span class="cmp-partial">Evidence from gateway logs only</span></td>
-                        <td class="cmp-forge-cell"><span class="cmp-yes">21 frameworks &middot; audit-ready</span></td>
+                        <td class="cmp-forge-cell"><span class="cmp-yes">22 frameworks &middot; audit-ready</span></td>
                     </tr>
                     <tr>
                         <td class="cmp-cap">SIEM integration</td>
@@ -1621,9 +1621,9 @@
     <div class="container">
         <div class="section-header">
             <div class="section-eyebrow">Compliance</div>
-            <!-- Framework count: single source of truth is core_engine/compliance.py -> FRAMEWORKS (21). Update there first. -->
+            <!-- Framework count: single source of truth is core_engine/compliance.py -> FRAMEWORKS (22). Update there first. -->
             <h2 class="section-title">Regulated differently. Governed accordingly.</h2>
-            <p class="section-sub">Every regulated industry maps AI risk to a different set of controls. Privify FORGE ships with 21 frameworks pre-mapped to the configurable DLP engine and policy evidence — pick your industry to see which ones apply to you.</p>
+            <p class="section-sub">Every regulated industry maps AI risk to a different set of controls. Privify FORGE ships with 22 frameworks pre-mapped to the configurable DLP engine and policy evidence — pick your industry to see which ones apply to you.</p>
         </div>
 
         <div class="ind-tabs" role="tablist" aria-label="Industry">
@@ -1712,9 +1712,9 @@
         </div>
 
         <p class="ind-footnote">
-            Frameworks shown are ones Privify FORGE maps controls to today, across 21 total —
+            Frameworks shown are ones Privify FORGE maps controls to today, across 22 total —
             GDPR, HIPAA, SOC 2, PCI DSS, DPDP, PDPA, PIPEDA, EU AI Act, DSA, CA SB 53/AB 853, NIST AI RMF,
-            ISO 42001, CCPA/CPRA, SR 11-7, NYDFS 500, GLBA, DORA, FINRA AI Guidance, Colorado AI Act, DIFC Regulation 10, ADGM Data Protection Regulations 2021.
+            ISO 42001, CCPA/CPRA, SR 11-7, NYDFS 500, GLBA, DORA, FINRA AI Guidance, Colorado AI Act, DIFC Regulation 10, ADGM Data Protection Regulations 2021, UAE PDPL.
             Tamper-evident SHA256 audit chain on every event. CSV export for audit submission.
             Don't see a regime you need? <a href="../contact.html">Tell us</a> — a new framework pack is usually the fastest thing we can add.
         </p>
@@ -1932,7 +1932,7 @@
                     <summary>How does evidence reach our SIEM and auditors?</summary>
                     <div class="faq-answer">
                         <p>Events forward automatically to 17 SIEM platforms, including Splunk, Microsoft Sentinel and QRadar, in CEF, LEEF, ECS or STIX 2.1. Each event carries who acted, what was touched, and which policy decided.</p>
-                        <p>The same events map to controls across 21 regulatory frameworks, so one interaction can serve your GDPR, EU AI Act and SOC 2 reporting without a separate evidence hunt.</p>
+                        <p>The same events map to controls across 22 regulatory frameworks, so one interaction can serve your GDPR, EU AI Act and SOC 2 reporting without a separate evidence hunt.</p>
                     </div>
                 </details>
             </div>
@@ -2195,7 +2195,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
             </div>
             <div class="fu-right">
                 <span class="fu-trust"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.2-8 11-4.5-1.8-8-6-8-11V5z"/></svg> Aligned with SOC&nbsp;2</span>
-                <span class="fu-trust fu-cap"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.2-8 11-4.5-1.8-8-6-8-11V5z"/></svg> 21 frameworks in Privify FORGE &mdash; HIPAA, GDPR, EU&nbsp;AI&nbsp;Act</span>
+                <span class="fu-trust fu-cap"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.2-8 11-4.5-1.8-8-6-8-11V5z"/></svg> 22 frameworks in Privify FORGE &mdash; HIPAA, GDPR, EU&nbsp;AI&nbsp;Act</span>
                 <span style="display:inline-flex;align-items:center;justify-content:center;height:34px;padding:4px 8px;background:#fff;border:1px solid rgba(128,128,128,.25);border-radius:6px;flex-shrink:0"><img src="/images/nvidia-inception-program-logo.png" alt="NVIDIA Inception Program member" height="24" style="display:block;height:24px;width:auto"></span>
                 <span style="display:inline-flex;align-items:center;justify-content:center;height:34px;padding:4px 8px;background:#fff;border:1px solid rgba(128,128,128,.25);border-radius:6px;flex-shrink:0"><img src="/images/microsoft-ai-cloud-partner-logo.png" alt="Microsoft AI Cloud Partner" height="24" style="display:block;height:24px;width:auto"></span>
                 <span style="display:inline-flex;align-items:center;justify-content:center;height:34px;padding:4px 8px;background:#fff;border:1px solid rgba(128,128,128,.25);border-radius:6px;flex-shrink:0"><img src="/images/google-cloud-partner-logo.png" alt="Google Cloud Partner" height="24" style="display:block;height:24px;width:auto"></span>
