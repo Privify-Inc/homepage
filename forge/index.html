@@ -145,8 +145,8 @@
         }
         .hero-content {
             max-width:1200px; margin:0 auto;
-            display:grid; grid-template-columns:1fr 1fr;
-            gap:5rem; align-items:center;
+            display:grid; grid-template-columns:minmax(0,860px); justify-content:center;
+            gap:5rem; align-items:center; text-align:center;
         }
         .hero-eyebrow {
             display:inline-flex; align-items:center; gap:0.5rem;
@@ -182,10 +182,10 @@
         }
         .hero-subtitle {
             font-size:1.125rem; color:var(--gray-400);
-            line-height:1.7; margin-bottom:2.5rem; font-weight:400;
-            max-width:520px;
+            line-height:1.7; margin:0 auto 2.5rem; font-weight:400;
+            max-width:680px;
         }
-        .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:3rem; }
+        .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-bottom:3rem; }
         .btn-primary {
             background:var(--red-btn); color:#fff;
             padding:0.75rem 1.75rem; border-radius:8px;
@@ -200,61 +200,10 @@
             border:1px solid var(--border-hover); transition:all 0.2s;
         }
         .btn-secondary:hover { background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.25); }
-        .hero-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5rem; max-width:560px; }
+        .hero-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5rem; max-width:560px; margin:0 auto; }
         .stat { }
         .stat-num { font-size:1.75rem; font-weight:700; color:var(--white); letter-spacing:-0.02em; }
         .stat-label { font-size:0.8125rem; color:var(--gray-500); margin-top:2px; }
-
-        /* dashboard mockup */
-        .hero-visual { position:relative; }
-        .dashboard-frame {
-            background:var(--surface-2); border:1px solid var(--border);
-            border-radius:14px; overflow:hidden;
-            box-shadow:0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px var(--border);
-            animation:float 8s ease-in-out infinite;
-        }
-        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-        .dashboard-bar {
-            background:var(--surface-3); padding:0.75rem 1rem;
-            display:flex; align-items:center; gap:0.5rem;
-            border-bottom:1px solid var(--border);
-        }
-        .db-dot { width:10px; height:10px; border-radius:50%; }
-        .db-dot.r { background:#ff5f57; } .db-dot.y { background:#febc2e; } .db-dot.g { background:#28c840; }
-        .db-title { font-size:0.75rem; color:var(--gray-500); margin-left:0.5rem; font-family:var(--mono); }
-        .dashboard-body { padding:1rem; }
-        .db-stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:0.5rem; margin-bottom:0.75rem; }
-        .db-stat {
-            background:var(--surface-3); border:1px solid var(--border);
-            border-radius:8px; padding:0.625rem 0.75rem;
-        }
-        .db-stat-label { font-size:0.75rem; color:var(--gray-500); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:3px; }
-        .db-stat-val { font-size:1rem; font-weight:700; color:var(--white); }
-        .db-stat-val.red { color:var(--red); }
-        .db-stat-val.green { color:var(--ok); }
-        .db-stat-val.amber { color:var(--warn); }
-        .db-chart { background:var(--surface-3); border:1px solid var(--border); border-radius:8px; padding:0.75rem; margin-bottom:0.75rem; }
-        .db-chart-label { font-size:0.75rem; color:var(--gray-500); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px; }
-        .db-bars { display:flex; align-items:flex-end; gap:3px; height:48px; }
-        .db-bar { flex:1; background:rgba(232,93,84,0.3); border-radius:2px 2px 0 0; transition:all 0.3s; }
-        .db-bar:hover { background:var(--red); }
-        .db-agents { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
-        .db-agent {
-            background:var(--surface-3); border:1px solid var(--border);
-            border-radius:8px; padding:0.625rem 0.75rem;
-            display:flex; align-items:center; gap:0.5rem;
-        }
-        .db-agent-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
-        .db-agent-info { flex:1; min-width:0; }
-        .db-agent-name { font-size:0.75rem; color:var(--white); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-        .db-agent-sub { font-size:0.75rem; color:var(--gray-500); margin-top:1px; }
-        .db-agent-risk {
-            font-size:0.75rem; font-weight:600; padding:1px 5px;
-            border-radius:3px; white-space:nowrap;
-        }
-        .risk-high { background:rgba(232,93,84,0.2); color:var(--red); }
-        .risk-ok { background:rgba(52,211,153,0.15); color:var(--ok); }
-        .risk-med { background:rgba(251,191,36,0.15); color:var(--warn); }
 
         /*  SECTION COMMON  */
         section { padding:6rem 0; }
@@ -509,7 +458,6 @@
         @media(max-width:1024px) { .forge-image-inner{grid-template-columns:1fr;} .forge-image-text{text-align:center;} .forge-image-text .section-sub{margin:0 auto;} }
         @media(max-width:1024px) {
             .hero-content{grid-template-columns:1fr;text-align:center;gap:3rem;}
-            .hero-visual{order:-1;}
             .hero-actions{justify-content:center;}
             .hero-stats{margin:0 auto;}
             .hero-subtitle{margin:0 auto 2.5rem;}
@@ -555,14 +503,12 @@
         }
         @media(max-width:480px) {
             h1{font-size:2rem;}
-            .hero{padding:4.5rem 1rem 2.5rem;}
+            .hero{padding:6.5rem 1rem 2.5rem;}
             .advantages-grid{grid-template-columns:1fr;}
             .section-title{font-size:1.5rem;}
             .deploy-specs{grid-template-columns:repeat(2,1fr);}
             .hero-stats{grid-template-columns:repeat(2,1fr);display:grid;gap:1rem;}
             .stat-num{font-size:1.5rem;}
-            .dashboard-frame{display:none;} /* hide hero mockup on very small screens */
-            .db-stats-row{grid-template-columns:repeat(2,1fr);}
             .forge-badge-name{font-size:1.25rem;}
         }
 
@@ -1004,7 +950,7 @@
         [data-theme="light"] .theme-toggle .icon-sun  { display: block; }
         [data-theme="light"] .theme-toggle .icon-moon { display: none; }
         /* ── HERO secondary links (demoted from buttons: one primary action) ── */
-        .hero-links { display:flex; flex-wrap:wrap; gap:1.5rem; margin:-2rem 0 2.75rem; font-size:0.875rem; }
+        .hero-links { display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem; margin:-2rem 0 2.75rem; font-size:0.875rem; }
         @media(max-width:1024px){ .hero-links{justify-content:center;} }
         .hero-links a { color:var(--gray-500); text-decoration:none; display:inline-flex; align-items:center; gap:0.35rem; border-bottom:1px solid transparent; transition:color 0.2s,border-color 0.2s; }
         .hero-links a:hover { color:var(--red); border-bottom-color:var(--red); }
@@ -1219,49 +1165,6 @@
                 </div>
             </div>
         </div>
-        <div class="hero-visual fade-in delay-3">
-            <!-- Live dashboard mockup -->
-            <div class="dashboard-frame">
-                <div class="dashboard-bar">
-                    <div class="db-dot r"></div><div class="db-dot y"></div><div class="db-dot g"></div>
-                    <span class="db-title">privify — fleet dashboard</span>
-                </div>
-                <div class="dashboard-body">
-                    <div class="db-stats-row">
-                        <div class="db-stat"><div class="db-stat-label">Active agents</div><div class="db-stat-val">47</div></div>
-                        <div class="db-stat"><div class="db-stat-label">Critical risk</div><div class="db-stat-val red">3</div></div>
-                        <div class="db-stat"><div class="db-stat-label">Probes active</div><div class="db-stat-val">4</div></div>
-                        <div class="db-stat"><div class="db-stat-label">Violations</div><div class="db-stat-val red">12</div></div>
-                    </div>
-                    <div class="db-chart">
-                        <div class="db-chart-label">Event volume</div>
-                        <div class="db-bars" id="heroBars"></div>
-                    </div>
-                    <div class="db-agents">
-                        <div class="db-agent">
-                            <div class="db-agent-dot" style="background:var(--ok)"></div>
-                            <div class="db-agent-info"><div class="db-agent-name">research-agent-v2</div><div class="db-agent-sub">autonomous · 94% conf</div></div>
-                            <div class="db-agent-risk risk-ok">Active</div>
-                        </div>
-                        <div class="db-agent">
-                            <div class="db-agent-dot" style="background:#E85D54"></div>
-                            <div class="db-agent-info"><div class="db-agent-name">unknown-agent-7f2</div><div class="db-agent-sub">shadow · unregistered</div></div>
-                            <div class="db-agent-risk risk-high">Critical</div>
-                        </div>
-                        <div class="db-agent">
-                            <div class="db-agent-dot" style="background:var(--warn)"></div>
-                            <div class="db-agent-info"><div class="db-agent-name">sales-copilot-prod</div><div class="db-agent-sub">api_consumer · 78%</div></div>
-                            <div class="db-agent-risk risk-med">Review</div>
-                        </div>
-                        <div class="db-agent">
-                            <div class="db-agent-dot" style="background:var(--ok)"></div>
-                            <div class="db-agent-info"><div class="db-agent-name">ollama-local-3</div><div class="db-agent-sub">local_llm · endpoint</div></div>
-                            <div class="db-agent-risk risk-ok">Governed</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 </section>
 
@@ -1418,13 +1321,13 @@
                 <div class="dash-dots"><div class="dash-dot r"></div><div class="dash-dot y"></div><div class="dash-dot g"></div></div>
                 <div class="dash-url">privify.io — Privify FORGE</div>
             </div>
-            <!-- Real capture, not a mock: infra/scripts/capture.py in the Privify FORGE repo,
-                 logged into the live deployment with the API key. Re-run it and swap
+            <!-- Real capture, not a mock: a running Privify FORGE (current build) loaded with synthetic demo
+                 data for a fictional company, so no customer or employee data appears. Re-capture and swap
                  this file whenever the dashboard changes meaningfully. -->
-            <img class="dash-screenshot" src="screenshots/dashboard.png" alt="The Privify Forge dashboard showing active agents, policy violations, event volume, tracked participants and the live event feed" loading="lazy" width="1920" height="1200">
+            <img class="dash-screenshot" src="screenshots/dashboard.png" alt="The Privify FORGE Home page: a Needs your attention list of critical and high items, then cards for AI agents discovered, activity, policy violations, MCP servers and approvals" loading="lazy" width="1920" height="1200">
         </div>
-        <p class="live-cap-intro">Four panels, captured directly from a running deployment &mdash; not a mockup.</p>
-        <!-- Real captures: infra/scripts/capture.py in the Privify FORGE repo. Re-capture and swap
+        <p class="live-cap-intro">Four panels, captured from a running Privify FORGE with sample data &mdash; not a mockup.</p>
+        <!-- Real captures of a running Privify FORGE loaded with synthetic demo data. Re-capture and swap
              the four GIFs in screenshots/ whenever the underlying panel changes meaningfully. -->
         <div class="live-cap-row fade-in">
             <div class="live-cap-text">
@@ -1432,7 +1335,7 @@
                 <p>Browser sessions, the CLI proxy, tool calls, file probes — one event stream. Every match carries its confidence score and where it was caught, so a security review is a filter, not an investigation.</p>
             </div>
             <div class="live-cap-media">
-                <img src="screenshots/logs.gif" alt="Event Logs panel filtering down to one match type, then opening its detail" loading="lazy" width="900" height="563">
+                <img src="screenshots/logs.gif" alt="Event Logs heat map regrouped by event type, narrowed to violations only, then opening the events behind one square" loading="lazy" width="900" height="563">
             </div>
         </div>
 
@@ -1442,17 +1345,17 @@
                 <p>SOC 2, GDPR, HIPAA, the EU AI Act, ISO 42001 — switch frameworks and the same underlying evidence re-maps to the controls that framework actually asks for, article by article.</p>
             </div>
             <div class="live-cap-media">
-                <img src="screenshots/compliance.gif" alt="Compliance panel switching between SOC 2, GDPR and other frameworks, each showing control-level coverage" loading="lazy" width="900" height="563">
+                <img src="screenshots/compliance.gif" alt="Trust Center switching between DORA, NIST AI RMF, India DPDP and the Colorado AI Act, each showing control-level coverage" loading="lazy" width="900" height="563">
             </div>
         </div>
 
         <div class="live-cap-row fade-in delay-2">
             <div class="live-cap-text">
                 <h3>The full delegation chain, down to the step that got blocked</h3>
-                <p>The graph shows every hop of a delegation chain, and the detail pane shows exactly why one step was refused.</p>
+                <p>The graph shows every hop of a delegation chain, with the step that broke policy marked, and the detail pane shows exactly why it was flagged.</p>
             </div>
             <div class="live-cap-media">
-                <img src="screenshots/interactions.gif" alt="Interactions panel selecting a session, revealing the interaction graph and a blocked tool call's detail" loading="lazy" width="900" height="563">
+                <img src="screenshots/interactions.gif" alt="Traces panel selecting a session and showing its tree of agent hand-offs and tool calls, with one policy-violating step highlighted and opened" loading="lazy" width="900" height="563">
             </div>
         </div>
 
@@ -1462,7 +1365,7 @@
                 <p>No spreadsheet of hostnames — a live topology grouped by subnet, so "what's running in production" and "what's on someone's laptop" are visibly different questions.</p>
             </div>
             <div class="live-cap-media">
-                <img src="screenshots/topology.gif" alt="Network Topology view showing endpoints grouped into subnets around the Privify Forge management server" loading="lazy" width="900" height="563">
+                <img src="screenshots/topology.gif" alt="Coverage view showing machines grouped by subnet, with the people and AI activity on each and violation counts" loading="lazy" width="900" height="563">
             </div>
         </div>
     </div>
@@ -2141,12 +2044,6 @@ function makeBars(containerId, count, color) {
         c.appendChild(b);
     });
 }
-// Same palette the real Event Logs / Compliance views use per event type
-// (PROMPT_ARTIFACT_FOUND, DLP_MATCH, AI_API_CALL, POLICY_AUDIT, THREAT,
-// OTLP_SPAN, LOOP_DETECTED) — cycled here rather than tied to real labels,
-// since this mockup shows volume, not a literal breakdown.
-const HERO_BAR_PALETTE = ['#9B59FF', '#F0A500', '#E85D54', '#3D8BFF', '#F1707B', '#479EF5', '#00C97A'];
-makeBars('heroBars', 24, HERO_BAR_PALETTE);
 makeBars('showcaseBars', 24, 'rgba(232,93,84,0.3)');
 
 //  Mini bar animation
@@ -2299,9 +2196,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
             <div class="fu-right">
                 <span class="fu-trust"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.2-8 11-4.5-1.8-8-6-8-11V5z"/></svg> Aligned with SOC&nbsp;2</span>
                 <span class="fu-trust fu-cap"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.2-8 11-4.5-1.8-8-6-8-11V5z"/></svg> 21 frameworks in Privify FORGE &mdash; HIPAA, GDPR, EU&nbsp;AI&nbsp;Act</span>
-                <img src="/images/nvidia-inception-badge.svg" alt="NVIDIA Inception Program member" height="42" style="display:block;flex-shrink:0;border-radius:3px">
-                <img src="/images/google-cloud-logo.svg" alt="Google Cloud Partner" height="25" class="gcp-logo-light" style="flex-shrink:0">
-                <img src="/images/google-cloud-logo-reverse.svg" alt="Google Cloud Partner" height="25" class="gcp-logo-dark" style="flex-shrink:0">
+                <span style="display:inline-flex;align-items:center;justify-content:center;height:34px;padding:4px 8px;background:#fff;border:1px solid rgba(128,128,128,.25);border-radius:6px;flex-shrink:0"><img src="/images/nvidia-inception-program-logo.png" alt="NVIDIA Inception Program member" height="24" style="display:block;height:24px;width:auto"></span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;height:34px;padding:4px 8px;background:#fff;border:1px solid rgba(128,128,128,.25);border-radius:6px;flex-shrink:0"><img src="/images/microsoft-ai-cloud-partner-logo.png" alt="Microsoft AI Cloud Partner" height="24" style="display:block;height:24px;width:auto"></span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;height:34px;padding:4px 8px;background:#fff;border:1px solid rgba(128,128,128,.25);border-radius:6px;flex-shrink:0"><img src="/images/google-cloud-partner-logo.png" alt="Google Cloud Partner" height="24" style="display:block;height:24px;width:auto"></span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;height:34px;padding:4px 8px;background:#fff;border:1px solid rgba(128,128,128,.25);border-radius:6px;flex-shrink:0"><img src="/images/intel-partner-logo.png" alt="Intel Partner" height="24" style="display:block;height:24px;width:auto"></span>
             </div>
         </div>
         <div class="footer-bottom">
