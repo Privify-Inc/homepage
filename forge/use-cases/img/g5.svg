@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-labelledby="t d">
+<title id="t">Tamper-evident log</title>
+<desc id="d">Four log records linked in a chain; the third record has been altered, its link to the next record is broken, and a Verify check points at it and reports broken.</desc>
+<defs>
+<marker id="g5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="var(--uc-line,#8b93a1)"/>
+</marker>
+</defs>
+<g fill="none" stroke-width="1.5">
+<rect x="24" y="56" width="96" height="48" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)"/>
+<rect x="156" y="56" width="96" height="48" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)"/>
+<rect x="288" y="56" width="96" height="48" rx="8" stroke="var(--uc-bad,#e5484d)"/>
+<rect x="420" y="56" width="96" height="48" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)"/>
+<path d="M120 80H156M252 80H288" stroke="var(--uc-line,#8b93a1)"/>
+<path d="M384 80H396M408 80H420M398 88L406 72" stroke="var(--uc-bad,#e5484d)"/>
+<rect x="292" y="160" width="88" height="40" rx="8" stroke="var(--uc-accent,#e5484d)"/>
+<path d="M336 160V108" stroke="var(--uc-accent,#e5484d)" marker-end="url(#g5-arrow)"/>
+</g>
+<g font-family="inherit" font-size="13" text-anchor="middle">
+<text x="72" y="85" fill="var(--uc-text,#d7dce3)">Record 1</text>
+<text x="204" y="85" fill="var(--uc-text,#d7dce3)">Record 2</text>
+<text x="336" y="85" fill="var(--uc-bad,#e5484d)">Altered</text>
+<text x="468" y="85" fill="var(--uc-text,#d7dce3)">Record 4</text>
+<text x="336" y="185" fill="var(--uc-accent,#e5484d)">Verify</text>
+</g>
+<text x="346" y="138" font-family="inherit" font-size="11" fill="var(--uc-bad,#e5484d)">broken</text>
+</svg>

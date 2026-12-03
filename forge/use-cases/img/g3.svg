@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-labelledby="t d">
+<title id="t">Human sign-off</title>
+<desc id="d">An agent action is held by FORGE, inline or via API, and sent to a named approver with a decide-by time, who approves or denies it with a reason; no decision means denied.</desc>
+<defs>
+<marker id="g3-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--uc-line,#8b93a1)"/></marker>
+</defs>
+<g font-family="inherit" font-size="13" text-anchor="middle" stroke-width="1.5">
+<rect x="10" y="85" width="100" height="40" rx="8" fill="none" stroke="var(--uc-line,#8b93a1)"/>
+<text x="60" y="110" fill="var(--uc-text,#d7dce3)" stroke="none">Agent action</text>
+<path d="M110 105H134" fill="none" stroke="var(--uc-line,#8b93a1)" marker-end="url(#g3-arrow)"/>
+<rect x="135" y="85" width="112" height="40" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-accent,#e5484d)"/>
+<text x="191" y="110" fill="var(--uc-text,#d7dce3)" stroke="none">Held by FORGE</text>
+<text x="191" y="145" font-size="11" fill="var(--uc-muted,#9aa3ae)" stroke="none">inline or via API</text>
+<path d="M247 105H269" fill="none" stroke="var(--uc-line,#8b93a1)" marker-end="url(#g3-arrow)"/>
+<rect x="270" y="85" width="114" height="40" rx="8" fill="none" stroke="var(--uc-line,#8b93a1)"/>
+<text x="327" y="110" fill="var(--uc-text,#d7dce3)" stroke="none">Named approver</text>
+<circle cx="300" cy="62" r="8" fill="none" stroke="var(--uc-line,#8b93a1)"/>
+<path d="M300 57V62L304 64" fill="none" stroke="var(--uc-line,#8b93a1)"/>
+<text x="314" y="66" font-size="11" text-anchor="start" fill="var(--uc-muted,#9aa3ae)" stroke="none">decide-by</text>
+<path d="M384 105H400V60H419" fill="none" stroke="var(--uc-line,#8b93a1)" marker-end="url(#g3-arrow)"/>
+<path d="M400 105V160H419" fill="none" stroke="var(--uc-line,#8b93a1)" marker-end="url(#g3-arrow)"/>
+<rect x="420" y="40" width="130" height="40" rx="8" fill="none" stroke="var(--uc-good,#30a46c)"/>
+<text x="485" y="65" fill="var(--uc-text,#d7dce3)" stroke="none">Approve + reason</text>
+<rect x="420" y="140" width="130" height="40" rx="8" fill="none" stroke="var(--uc-bad,#e5484d)"/>
+<text x="485" y="165" fill="var(--uc-text,#d7dce3)" stroke="none">Deny + reason</text>
+<text x="485" y="200" font-size="11" fill="var(--uc-muted,#9aa3ae)" stroke="none">no decision = denied</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-labelledby="t d">
+  <title id="t">Observe, then enforce</title>
+  <desc id="d">A rule moves left to right from Observe, which logs matches, to Replay 7 days, which shows impact, to Enforce, which blocks.</desc>
+  <defs>
+    <marker id="g2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--uc-line,#8b93a1)"/>
+    </marker>
+  </defs>
+  <g font-family="inherit" text-anchor="middle">
+    <rect x="30" y="72" width="140" height="56" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="100" y="105" font-size="13" fill="var(--uc-text,#d7dce3)">Observe</text>
+    <text x="100" y="152" font-size="11" fill="var(--uc-muted,#9aa3ae)">log matches</text>
+
+    <rect x="210" y="72" width="140" height="56" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="280" y="105" font-size="13" fill="var(--uc-text,#d7dce3)">Replay 7 days</text>
+    <text x="280" y="152" font-size="11" fill="var(--uc-muted,#9aa3ae)">see impact</text>
+
+    <rect x="390" y="72" width="140" height="56" rx="8" fill="none" stroke="var(--uc-accent,#e5484d)" stroke-width="1.5"/>
+    <text x="460" y="105" font-size="13" fill="var(--uc-accent,#e5484d)">Enforce</text>
+    <text x="460" y="152" font-size="11" fill="var(--uc-muted,#9aa3ae)">block</text>
+  </g>
+  <g stroke="var(--uc-line,#8b93a1)" stroke-width="1.5" fill="none">
+    <line x1="172" y1="100" x2="206" y2="100" marker-end="url(#g2-arrow)"/>
+    <line x1="352" y1="100" x2="386" y2="100" marker-end="url(#g2-arrow)"/>
+  </g>
+</svg>

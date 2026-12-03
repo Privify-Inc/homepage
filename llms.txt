@@ -51,6 +51,7 @@ enforcement scope. No public rate card.
 
 - [Privify FORGE overview](https://privify.io/platform/index.html)
 - [Interactive demo](https://privify.io/forge/demo/index.html)
+- [Use cases by industry](https://privify.io/forge/use-cases/): banking, financial institutions, fintech, insurance, healthcare, pharma, technology, real estate
 - [Pricing](https://privify.io/index.html#pricing)
 - [Contact sales](https://privify.io/contact.html)
 
