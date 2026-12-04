@@ -264,7 +264,7 @@ h1 {
         <input type="text"  class="form-input" id="rName"    placeholder="Your name"    required>
         <input type="email" class="form-input" id="rEmail"   placeholder="Work email"   required>
       </div>
-      <div class="form-row" data-extra>
+      <div class="form-row">
         <input type="text"  class="form-input" id="rCompany" placeholder="Company name" required>
         <select class="form-select" id="rSize">
           <option value="" disabled selected>Organization size</option>
@@ -275,7 +275,7 @@ h1 {
           <option value="5000+">5,000+ employees</option>
         </select>
       </div>
-      <div class="form-row" data-extra>
+      <div class="form-row">
         <select class="form-select" id="rRole" style="min-width:100%;">
           <option value="" disabled selected>Your role</option>
           <option value="ciso">CISO / Security</option>
@@ -285,8 +285,8 @@ h1 {
           <option value="other">Other</option>
         </select>
       </div>
-      <textarea class="form-textarea" data-extra id="rMessage" placeholder="Tell us about your AI deployment &mdash; how many agents, what platforms (optional)"></textarea>
-      <label class="form-consent" data-extra>
+      <textarea class="form-textarea" id="rMessage" placeholder="Tell us about your AI deployment &mdash; how many agents, what platforms (optional)"></textarea>
+      <label class="form-consent">
         <input type="checkbox" id="rConsent">
         <span>I agree to be contacted by Privify&rsquo;s sales and marketing team about this request.</span>
       </label>
@@ -341,13 +341,12 @@ const REQUEST_PRODUCTS = {
     ]
   },
   scout: {
-    simple: true, openHref: 'https://scout.privify.io/',
     label: 'Privify SCOUT', backHref: '../scout/index.html', backLabel: 'Back to Privify SCOUT',
     eyebrow: 'Free &mdash; no credit card',
-    heading: 'Get Privify SCOUT',
-    sub: 'Enter your name and work email. We&rsquo;ll email you the link to Privify SCOUT &mdash; a free, agentless discovery scan. Nothing scanned leaves your machine, and a report is ready in under 5 minutes.',
+    heading: 'Reach out to get a copy',
+    sub: 'Tell us a bit about yourself and we&rsquo;ll follow up with a copy of Privify SCOUT &mdash; a free, agentless discovery scan. Nothing scanned leaves your machine, and a report is ready in under 5 minutes.',
     submitLabel: 'Request a copy &rarr;', subject: 'Privify SCOUT Download Request',
-    successHeading: 'Request received', successSub: 'Thanks &mdash; we&rsquo;ll email you the link to Privify SCOUT. You can also open it now.',
+    successHeading: 'Request received', successSub: 'Thanks &mdash; we&rsquo;ll follow up by email with a copy of Privify SCOUT and a quick-start guide.',
     trust: [
       ['fa-download', 'No install, no agent'], ['fa-shield-halved', 'Nothing scanned leaves the machine'],
       ['fa-clock', 'Report in under 5 minutes']
@@ -367,15 +366,6 @@ function applyRequestProduct() {
   document.getElementById('rSubmit').innerHTML = p.submitLabel;
   document.getElementById('rSuccessHeading').textContent = p.successHeading;
   document.getElementById('rSuccessSub').innerHTML = p.successSub;
-  if (p.simple) {
-    document.querySelectorAll('[data-extra]').forEach(function(el) { el.style.display = 'none'; });
-    var open = document.createElement('a');
-    open.className = 'form-submit';
-    open.href = p.openHref;
-    open.style.cssText = 'display:inline-block;text-decoration:none;margin:16px 0 8px';
-    open.innerHTML = 'Open Privify SCOUT &rarr;';
-    document.getElementById('rSuccessSub').after(open);
-  }
   document.getElementById('rSuccessBack').href = p.backHref;
   document.getElementById('rSuccessBack').innerHTML = '&#8592; ' + p.backLabel;
   document.getElementById('rTrust').innerHTML = p.trust.map(function(t) {
@@ -411,15 +401,14 @@ function isPersonalEmail(email) {
 async function submitRequest() {
   const name    = document.getElementById('rName').value.trim();
   const email   = document.getElementById('rEmail').value.trim();
-  const simple  = !!requestProduct.simple;
-  const company = simple ? '' : document.getElementById('rCompany').value.trim();
+  const company = document.getElementById('rCompany').value.trim();
   const size    = document.getElementById('rSize').value;
   const role    = document.getElementById('rRole').value;
   const message = document.getElementById('rMessage').value.trim();
   const marketingConsent = document.getElementById('rConsent').checked;
 
-  if (!name || !email || (!simple && !company)) {
-    alert(simple ? 'Please fill in your name and work email.' : 'Please fill in your name, email, and company name.');
+  if (!name || !email || !company) {
+    alert('Please fill in your name, email, and company name.');
     return;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -440,7 +429,7 @@ async function submitRequest() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: requestProduct.subject + ' — ' + (company || name),
+        _subject: requestProduct.subject + ' — ' + company,
         name, email, company,
         organization_size: size,
         role, message,
@@ -459,7 +448,7 @@ async function submitRequest() {
   } catch (err) {
     btn.innerHTML = requestProduct.submitLabel;
     btn.disabled = false;
-    PrivifyForms.show(btn, requestProduct.subject + ' — ' + (company || name),
+    PrivifyForms.show(btn, requestProduct.subject + ' — ' + company,
       { Name: name, Email: email, Company: company, 'Organization size': size, Role: role, Message: message, Product: requestProduct.label }, err);
   }
 }
