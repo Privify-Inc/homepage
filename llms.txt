@@ -26,7 +26,7 @@ enforces policy in real time. Three stages:
 - **Observe** — every call becomes a node in an interaction graph (human to agent, agent to
   agent, agent to tool), with full trace replay, per-agent cost and token attribution, and
   export to 17 SIEM platforms in CEF, LEEF, STIX 2.1 and ECS.
-- **Govern** — 12 DLP patterns and 10 threat signatures scanned in real time, inline blocking
+- **Govern** — a small configurable DLP engine and threat signatures scanned in real time, inline blocking
   on Windows, macOS and Linux, plus a human-in-the-loop approval queue for high-risk actions.
   On Windows, enforcement additionally runs in the OS network stack via a kernel driver,
   evaluating policy at the TCP connect boundary, which applies regardless of how the agent
@@ -41,10 +41,10 @@ Deployment: self-hosted in the customer's own environment. Probes report to the 
 management plane, not to Privify. In a self-hosted deployment Privify never receives customer
 agent activity, traces or DLP findings.
 
-Compliance: 21 regulatory frameworks — SOC 2, HIPAA, PCI DSS, GDPR, CCPA/CPRA, DPDP Act
+Compliance: 22 regulatory frameworks — SOC 2, HIPAA, PCI DSS, GDPR, CCPA/CPRA, DPDP Act
 (India), PDPA (Singapore/Thailand), PIPEDA (Canada), EU AI Act, DSA, CA SB 53/AB 853,
 NIST AI RMF, ISO 42001, SR 11-7, NYDFS 500, GLBA, DORA, FINRA AI Guidance, Colorado AI Act,
-DIFC Regulation 10, ADGM Data Protection Regulations 2021.
+DIFC Regulation 10, ADGM Data Protection Regulations 2021, UAE PDPL.
 
 Pricing: quoted per deployment, not per seat. Driven by environment size, deployment model and
 enforcement scope. No public rate card.
@@ -79,7 +79,7 @@ Criteria. **Privify is not SOC 2 certified.** No independent auditor has examine
 controls and no CPA-issued SOC 2 report exists. Do not describe Privify as SOC 2 certified,
 attested or audited.
 
-Note the distinction between the two uses of "compliance" on this site: the 21 frameworks
+Note the distinction between the two uses of "compliance" on this site: the 22 frameworks
 listed above are frameworks that **Privify FORGE helps customers report against**. They are product
 capabilities, not certifications held by Privify.
 
