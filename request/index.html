@@ -260,11 +260,11 @@ h1 {
       <h1 id="rHeading">Request access to Privify FORGE</h1>
       <p class="sub" id="rSub">We onboard enterprises in cohorts. Tell us about your environment and we&rsquo;ll be in touch within 2 business days with a personalized demo and deployment plan.</p>
 
-      <div class="form-row">
+      <div class="form-row" data-fields>
         <input type="text"  class="form-input" id="rName"    placeholder="Your name"    required>
         <input type="email" class="form-input" id="rEmail"   placeholder="Work email"   required>
       </div>
-      <div class="form-row">
+      <div class="form-row" data-fields>
         <input type="text"  class="form-input" id="rCompany" placeholder="Company name" required>
         <select class="form-select" id="rSize">
           <option value="" disabled selected>Organization size</option>
@@ -275,7 +275,7 @@ h1 {
           <option value="5000+">5,000+ employees</option>
         </select>
       </div>
-      <div class="form-row">
+      <div class="form-row" data-fields>
         <select class="form-select" id="rRole" style="min-width:100%;">
           <option value="" disabled selected>Your role</option>
           <option value="ciso">CISO / Security</option>
@@ -285,10 +285,10 @@ h1 {
           <option value="other">Other</option>
         </select>
       </div>
-      <textarea class="form-textarea" id="rMessage" placeholder="Tell us about your AI deployment &mdash; how many agents, what platforms (optional)"></textarea>
+      <textarea class="form-textarea" data-fields id="rMessage" placeholder="Tell us about your AI deployment &mdash; how many agents, what platforms (optional)"></textarea>
       <label class="form-consent">
         <input type="checkbox" id="rConsent">
-        <span>I agree to be contacted by Privify&rsquo;s sales and marketing team about this request.</span>
+        <span id="rConsentText">I agree to be contacted by Privify&rsquo;s sales and marketing team about this request.</span>
       </label>
       <button class="form-submit" id="rSubmit" onclick="submitRequest()">Request access &rarr;</button>
       <p class="form-note">No spam. No sales calls without consent.</p>
@@ -341,10 +341,12 @@ const REQUEST_PRODUCTS = {
     ]
   },
   scout: {
+    gate: true, openHref: 'https://scout.privify.io/',
+    consentText: 'I agree to the <a href="../terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="../privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.',
     label: 'Privify SCOUT', backHref: '../scout/index.html', backLabel: 'Back to Privify SCOUT',
     eyebrow: 'Free &mdash; no credit card',
-    heading: 'Reach out to get a copy',
-    sub: 'Tell us a bit about yourself and we&rsquo;ll follow up with a copy of Privify SCOUT &mdash; a free, agentless discovery scan. Nothing scanned leaves your machine, and a report is ready in under 5 minutes.',
+    heading: 'Get Privify SCOUT',
+    sub: 'Privify SCOUT is a free, agentless discovery scan. Nothing scanned leaves your machine, and a report is ready in under 5 minutes. Agree to the terms to continue.',
     submitLabel: 'Request a copy &rarr;', subject: 'Privify SCOUT Download Request',
     successHeading: 'Request received', successSub: 'Thanks &mdash; we&rsquo;ll follow up by email with a copy of Privify SCOUT and a quick-start guide.',
     trust: [
@@ -366,6 +368,10 @@ function applyRequestProduct() {
   document.getElementById('rSubmit').innerHTML = p.submitLabel;
   document.getElementById('rSuccessHeading').textContent = p.successHeading;
   document.getElementById('rSuccessSub').innerHTML = p.successSub;
+  if (p.gate) {
+    document.querySelectorAll('[data-fields]').forEach(function(el) { el.style.display = 'none'; });
+    document.getElementById('rConsentText').innerHTML = p.consentText;
+  }
   document.getElementById('rSuccessBack').href = p.backHref;
   document.getElementById('rSuccessBack').innerHTML = '&#8592; ' + p.backLabel;
   document.getElementById('rTrust').innerHTML = p.trust.map(function(t) {
@@ -399,6 +405,15 @@ function isPersonalEmail(email) {
 }
 
 async function submitRequest() {
+  if (requestProduct.gate) {
+    // No data is collected here: the SCOUT portal asks for details, verifies the email and records the authorization.
+    if (!document.getElementById('rConsent').checked) {
+      alert('Please agree to the Terms of Service and Privacy Policy to continue.');
+      return;
+    }
+    location.href = requestProduct.openHref;
+    return;
+  }
   const name    = document.getElementById('rName').value.trim();
   const email   = document.getElementById('rEmail').value.trim();
   const company = document.getElementById('rCompany').value.trim();
