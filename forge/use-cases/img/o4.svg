@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-labelledby="t d">
+  <title id="t">Urgent alerts</title>
+  <desc id="d">At 2 a.m. an untrusted agent sends data to an unknown AI service, and FORGE raises an urgent alert to Slack or Teams and opens one Jira ticket.</desc>
+  <defs>
+    <marker id="o4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--uc-line,#8b93a1)"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke-width="1.5" stroke="var(--uc-line,#8b93a1)">
+    <rect x="20" y="16" width="150" height="34" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))"/>
+    <circle cx="50" cy="33" r="9"/>
+    <path d="M50 33 V27 M50 33 L55 30" stroke-linecap="round"/>
+    <rect x="20" y="93" width="150" height="40" rx="8"/>
+    <rect x="20" y="170" width="150" height="36" rx="8"/>
+    <rect x="235" y="93" width="110" height="40" rx="8" stroke="var(--uc-accent,#e5484d)" fill="var(--uc-fill,rgba(127,127,127,0.08))"/>
+    <rect x="400" y="46" width="140" height="40" rx="8"/>
+    <rect x="400" y="140" width="140" height="40" rx="8"/>
+    <path d="M95 133 V167" marker-end="url(#o4-arrow)"/>
+    <path d="M170 113 H232" marker-end="url(#o4-arrow)"/>
+    <path d="M345 106 H370 V66 H397" marker-end="url(#o4-arrow)"/>
+    <path d="M345 120 H370 V160 H397" marker-end="url(#o4-arrow)"/>
+  </g>
+  <g font-family="inherit" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)">
+    <text x="105" y="38">2 a.m.</text>
+    <text x="95" y="118">Untrusted agent</text>
+    <text x="95" y="193" fill="var(--uc-muted,#9aa3ae)">Unknown AI service</text>
+    <text x="290" y="118" fill="var(--uc-accent,#e5484d)" font-weight="600">FORGE</text>
+    <text x="470" y="71">Slack or Teams</text>
+    <text x="470" y="165">One Jira ticket</text>
+  </g>
+</svg>

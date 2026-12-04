@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-labelledby="t d">
+  <title id="t">Sensitive data blocked</title>
+  <desc id="d">A prompt containing an identifier is stopped at the browser or IDE before it reaches the AI tool, the event is logged redacted, and the original stays in your legal hold.</desc>
+  <defs>
+    <marker id="o1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="var(--uc-line,#8b93a1)"/>
+    </marker>
+  </defs>
+  <g font-family="inherit" stroke-width="1.5">
+    <rect x="20" y="30" width="150" height="70" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)"/>
+    <text x="95" y="56" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)" stroke="none">Prompt</text>
+    <rect x="45" y="68" width="100" height="20" rx="8" fill="none" stroke="var(--uc-accent,#e5484d)"/>
+    <text x="95" y="82" font-size="11" text-anchor="middle" fill="var(--uc-accent,#e5484d)" stroke="none">identifier</text>
+
+    <line x1="172" y1="65" x2="216" y2="65" stroke="var(--uc-line,#8b93a1)" marker-end="url(#o1-arrow)"/>
+
+    <rect x="220" y="30" width="120" height="70" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-bad,#e5484d)"/>
+    <text x="280" y="60" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)" stroke="none">Browser / IDE</text>
+    <text x="280" y="80" font-size="11" text-anchor="middle" fill="var(--uc-bad,#e5484d)" stroke="none">send blocked</text>
+
+    <line x1="344" y1="65" x2="396" y2="65" stroke="var(--uc-muted,#9aa3ae)" stroke-dasharray="4 4"/>
+    <path d="M364 59l12 12M376 59l-12 12" stroke="var(--uc-bad,#e5484d)" fill="none"/>
+
+    <rect x="400" y="30" width="140" height="70" rx="8" fill="none" stroke="var(--uc-muted,#9aa3ae)" stroke-dasharray="4 4"/>
+    <text x="470" y="70" font-size="13" text-anchor="middle" fill="var(--uc-muted,#9aa3ae)" stroke="none">AI tool</text>
+
+    <line x1="280" y1="102" x2="280" y2="136" stroke="var(--uc-line,#8b93a1)" marker-end="url(#o1-arrow)"/>
+
+    <rect x="140" y="140" width="280" height="40" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)"/>
+    <text x="280" y="165" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)" stroke="none">rule matched, shown redacted</text>
+
+    <text x="280" y="204" font-size="11" text-anchor="middle" fill="var(--uc-muted,#9aa3ae)" stroke="none">original in your legal hold</text>
+  </g>
+</svg>

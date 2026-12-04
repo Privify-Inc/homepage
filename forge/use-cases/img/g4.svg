@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-labelledby="t d">
+  <title id="t">Safety switch</title>
+  <desc id="d">An administrator flips a pause blocking switch scoped to a deployment, tenant or device, a red banner shows that blocking is paused, and the pause is written to a log entry with a reason.</desc>
+  <defs>
+    <marker id="g4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--uc-line,#8b93a1)"/>
+    </marker>
+  </defs>
+  <g font-family="inherit">
+    <rect x="80" y="34" width="60" height="30" rx="15" fill="none" stroke="var(--uc-accent,#e5484d)" stroke-width="1.5"/>
+    <circle cx="125" cy="49" r="10" fill="var(--uc-accent,#e5484d)"/>
+    <text x="110" y="90" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)">Pause blocking</text>
+    <rect x="20" y="136" width="90" height="28" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="65" y="155" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)">Deployment</text>
+    <rect x="120" y="136" width="70" height="28" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="155" y="155" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)">Tenant</text>
+    <rect x="200" y="136" width="70" height="28" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="235" y="155" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)">Device</text>
+    <line x1="148" y1="49" x2="320" y2="49" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5" marker-end="url(#g4-arrow)"/>
+    <rect x="330" y="29" width="200" height="40" rx="8" fill="none" stroke="var(--uc-bad,#e5484d)" stroke-width="1.5"/>
+    <text x="430" y="54" font-size="13" text-anchor="middle" fill="var(--uc-bad,#e5484d)">Blocking paused</text>
+    <line x1="430" y1="71" x2="430" y2="126" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5" marker-end="url(#g4-arrow)"/>
+    <rect x="330" y="130" width="200" height="40" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="430" y="155" font-size="13" text-anchor="middle" fill="var(--uc-text,#d7dce3)">paused + reason</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-labelledby="t d">
+  <title id="t">72-hour breach clock</title>
+  <desc id="d">A timeline runs from Detection to Notification across a 72-hour span, with markers for who was told and the decision, and the record exported at notification.</desc>
+  <defs>
+    <marker id="gf2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--uc-line,#8b93a1)"/>
+    </marker>
+  </defs>
+  <g font-family="inherit" text-anchor="middle">
+    <rect x="20" y="40" width="110" height="40" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="75" y="65" font-size="13" fill="var(--uc-text,#d7dce3)">Detection</text>
+    <rect x="430" y="40" width="110" height="40" rx="8" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="485" y="65" font-size="13" fill="var(--uc-text,#d7dce3)">Notification</text>
+    <text x="485" y="100" font-size="11" fill="var(--uc-muted,#9aa3ae)">record exported</text>
+    <line x1="130" y1="60" x2="428" y2="60" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5" marker-end="url(#gf2-arrow)"/>
+    <line x1="230" y1="65" x2="230" y2="84" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <circle cx="230" cy="60" r="5" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="230" y="100" font-size="13" fill="var(--uc-text,#d7dce3)">who was told</text>
+    <line x1="330" y1="65" x2="330" y2="84" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <circle cx="330" cy="60" r="5" fill="var(--uc-fill,rgba(127,127,127,0.08))" stroke="var(--uc-line,#8b93a1)" stroke-width="1.5"/>
+    <text x="330" y="100" font-size="13" fill="var(--uc-text,#d7dce3)">decision</text>
+    <path d="M130 124 V134 H430 V124" fill="none" stroke="var(--uc-accent,#e5484d)" stroke-width="1.5"/>
+    <text x="280" y="158" font-size="13" fill="var(--uc-accent,#e5484d)">72 h</text>
+  </g>
+</svg>
