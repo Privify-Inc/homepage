@@ -356,6 +356,8 @@ const REQUEST_PRODUCTS = {
 
 function applyRequestProduct() {
   const key = new URLSearchParams(location.search).get('product');
+  // SCOUT has its own request form (identity check, authorization); old links land there.
+  if (key === 'scout') location.replace('https://scout.privify.io/');
   const p = REQUEST_PRODUCTS[key] || REQUEST_PRODUCTS.forge;
   document.title = (p === REQUEST_PRODUCTS.forge ? 'Request Access' : key === 'scout' ? 'Request Privify SCOUT' : 'Join the Waitlist') + ' — Privify';
   document.getElementById('rBackLink').href = p.backHref;
