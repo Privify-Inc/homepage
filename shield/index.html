@@ -448,6 +448,7 @@
 
 
 
+<script src="/assets/form-fallback.js"></script>
 <script>
 const hdr = document.getElementById('header');
 window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', window.pageYOffset > 50));
@@ -515,7 +516,7 @@ async function handleWaitlist(btn) {
     } catch (err) {
         btn.textContent = 'Request invite';
         btn.disabled = false;
-        alert('Something went wrong. Please email us at sales@privify.io');
+        PrivifyForms.show(btn, 'Privify SHIELD Waitlist Request — ' + email, { Email: email, Product: 'Privify SHIELD' }, err);
     }
 }
 document.querySelectorAll('a[href^="#"]').forEach(a => {

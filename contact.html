@@ -366,6 +366,7 @@
 
 
 
+<script src="/assets/form-fallback.js"></script>
 <script>
 const hdr = document.getElementById('header');
 window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', window.pageYOffset > 50));
@@ -481,7 +482,8 @@ async function handleContact() {
     } catch (err) {
         btn.innerHTML = original;
         btn.disabled = false;
-        showError('Something went wrong sending your message. Please email us directly at sales@privify.io and we’ll pick it up from there.');
+        PrivifyForms.show(btn, 'Privify contact — ' + intentLabel + ' — ' + company,
+            { Name: name, Email: email, Company: company, 'Organization size': size, Role: role, Inquiry: intentLabel, Message: message }, err);
     }
 }
 </script>
