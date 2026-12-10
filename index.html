@@ -169,8 +169,7 @@
             -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
                     mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
         .agent-strip-track { display:flex;width:max-content;animation:agentStripScroll var(--as-duration) linear infinite;will-change:transform; }
-        .agent-strip-viewport:hover .agent-strip-track,
-        .agent-strip.is-paused .agent-strip-track { animation-play-state:paused; }
+        .agent-strip-viewport:hover .agent-strip-track { animation-play-state:paused; }
         .agent-strip-set { display:flex;align-items:center;margin:0;padding:0;list-style:none; }
         .agent-strip .as-item { display:flex;align-items:center;gap:8px;flex:none;margin-inline-end:var(--as-gap);height:28px;
             color:var(--as-ink);opacity:var(--as-rest);white-space:nowrap;transition:opacity .25s ease; }
@@ -183,10 +182,6 @@
         :root:not([data-theme="light"]) .as-dark-brand { --brand:currentColor; }
         .as-name { font:600 17px/1 Inter,-apple-system,sans-serif;letter-spacing:-0.02em; }
         .as-text .as-name { font-size:18px;letter-spacing:-0.03em; }
-        .agent-strip-toggle { display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;
-            border:1px solid var(--border);background:transparent;color:var(--as-label);font:600 13px Inter,-apple-system,sans-serif;cursor:pointer; }
-        .agent-strip-toggle:hover { color:var(--as-ink); }
-        .agent-strip-toggle:focus-visible { outline:2px solid var(--red);outline-offset:2px; }
         @keyframes agentStripScroll { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
         @media (max-width:640px) {
             .agent-strip { --as-gap:36px; --as-duration:45s; gap:16px; padding:24px 0 22px; }
@@ -195,10 +190,10 @@
             .as-text .as-name { font-size:16px; }
             .as-icon { width:19px;height:19px; }
         }
-        /* No motion: one still, wrapped list and no pause button */
+        /* No motion: one still, wrapped list */
         @media (prefers-reduced-motion: reduce) {
             .agent-strip-track { animation:none;width:100%;justify-content:center; }
-            .agent-strip-set[aria-hidden="true"], .agent-strip-toggle { display:none; }
+            .agent-strip-set[aria-hidden="true"] { display:none; }
             .agent-strip-set { flex-wrap:wrap;justify-content:center;row-gap:18px;padding:0 24px; }
             .agent-strip-viewport { -webkit-mask-image:none;mask-image:none; }
         }
@@ -668,7 +663,6 @@
             </ul>
         </div>
     </div>
-    <button class="agent-strip-toggle" type="button" aria-label="Pause the scrolling list of agents and tools"><i class="fa-solid fa-pause" aria-hidden="true"></i><span>Pause</span></button>
 </section>
 
 <!-- ══ PARTNER STRIP — partner/program badges ════════════════════════════ -->
@@ -1243,17 +1237,6 @@ document.addEventListener('DOMContentLoaded', () => {
         toggle.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const isOpen = dd.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(isOpen)); document.querySelectorAll('.dropdown').forEach(o => { if(o!==dd){o.classList.remove('open');const t=o.querySelector('.dropdown-toggle');if(t)t.setAttribute('aria-expanded','false');}}); });
     });
     document.addEventListener('click', () => document.querySelectorAll('.dropdown').forEach(dd => { dd.classList.remove('open'); const t=dd.querySelector('.dropdown-toggle');if(t)t.setAttribute('aria-expanded','false'); }));
-});
-
-//  Agent strip pause button (WCAG 2.2.2: moving content needs a way to stop it).
-document.querySelectorAll('.agent-strip-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const strip = btn.closest('.agent-strip');
-        const paused = strip.classList.toggle('is-paused');
-        btn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the scrolling list of agents and tools');
-        btn.querySelector('i').className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
-        btn.querySelector('span').textContent = paused ? 'Play' : 'Pause';
-    });
 });
 
 //  Scroll reveal. Skipped entirely when the visitor asks for reduced motion —
