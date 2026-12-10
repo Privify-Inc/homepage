@@ -165,7 +165,7 @@
             display:flex;flex-direction:column;align-items:center;gap:22px;padding:32px 0 28px;border-bottom:1px solid var(--border); }
         [data-theme="light"] .agent-strip { --as-ink:#0A0A0A; --as-label:#4B5563; --as-rest:0.65; }
         .agent-strip-label { margin:0;padding:0 24px;text-align:center;font:600 16px/1.4 Inter,-apple-system,sans-serif;letter-spacing:-0.01em;color:var(--as-label); }
-        .agent-strip-viewport { width:100%;overflow:hidden;
+        .agent-strip-viewport { width:100%;max-width:1136px;overflow:hidden; /* line up with the hero cards (.container 1200px minus 2rem padding each side) */
             -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
                     mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
         .agent-strip-track { display:flex;width:max-content;animation:agentStripScroll var(--as-duration) linear infinite;will-change:transform; }
