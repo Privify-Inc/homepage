@@ -160,6 +160,49 @@
         .fork-card.forge .fork-glow { background:var(--red); }
         .fork-card.shield .fork-glow { background:var(--cyan); }
 
+        /* AGENT & TOOL STRIP (below hero) */
+        .agent-strip { --as-ink:#E5E7EB; --as-label:#9CA3AF; --as-rest:0.55; --as-gap:56px; --as-duration:60s;
+            display:flex;flex-direction:column;align-items:center;gap:22px;padding:32px 0 28px;border-bottom:1px solid var(--border); }
+        [data-theme="light"] .agent-strip { --as-ink:#0A0A0A; --as-label:#4B5563; --as-rest:0.65; }
+        .agent-strip-label { margin:0;padding:0 24px;text-align:center;font:600 16px/1.4 Inter,-apple-system,sans-serif;letter-spacing:-0.01em;color:var(--as-label); }
+        .agent-strip-viewport { width:100%;overflow:hidden;
+            -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+                    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+        .agent-strip-track { display:flex;width:max-content;animation:agentStripScroll var(--as-duration) linear infinite;will-change:transform; }
+        .agent-strip-viewport:hover .agent-strip-track,
+        .agent-strip.is-paused .agent-strip-track { animation-play-state:paused; }
+        .agent-strip-set { display:flex;align-items:center;margin:0;padding:0;list-style:none; }
+        .agent-strip .as-item { display:flex;align-items:center;gap:8px;flex:none;margin-inline-end:var(--as-gap);height:28px;
+            color:var(--as-ink);opacity:var(--as-rest);white-space:nowrap;transition:opacity .25s ease; }
+        .as-item:hover { opacity:1; }
+        .as-icon { width:22px;height:22px;flex:none;background-color:currentColor;
+            -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+            -webkit-mask-size:contain;mask-size:contain;transition:background-color .25s ease; }
+        .as-item:hover .as-icon { background-color:var(--brand,currentColor); }
+        /* LangChain's brand green disappears on the dark ground: keep the logo colour there */
+        :root:not([data-theme="light"]) .as-dark-brand { --brand:currentColor; }
+        .as-name { font:600 17px/1 Inter,-apple-system,sans-serif;letter-spacing:-0.02em; }
+        .as-text .as-name { font-size:18px;letter-spacing:-0.03em; }
+        .agent-strip-toggle { display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;
+            border:1px solid var(--border);background:transparent;color:var(--as-label);font:600 13px Inter,-apple-system,sans-serif;cursor:pointer; }
+        .agent-strip-toggle:hover { color:var(--as-ink); }
+        .agent-strip-toggle:focus-visible { outline:2px solid var(--red);outline-offset:2px; }
+        @keyframes agentStripScroll { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
+        @media (max-width:640px) {
+            .agent-strip { --as-gap:36px; --as-duration:45s; gap:16px; padding:24px 0 22px; }
+            .agent-strip-label { font-size:14px; }
+            .as-name { font-size:15px; }
+            .as-text .as-name { font-size:16px; }
+            .as-icon { width:19px;height:19px; }
+        }
+        /* No motion: one still, wrapped list and no pause button */
+        @media (prefers-reduced-motion: reduce) {
+            .agent-strip-track { animation:none;width:100%;justify-content:center; }
+            .agent-strip-set[aria-hidden="true"], .agent-strip-toggle { display:none; }
+            .agent-strip-set { flex-wrap:wrap;justify-content:center;row-gap:18px;padding:0 24px; }
+            .agent-strip-viewport { -webkit-mask-image:none;mask-image:none; }
+        }
+
         /* TRUST STRIP + SOC 2 BADGE */
         .backed-by { border-bottom:1px solid var(--border);background:var(--bg);padding:2.25rem 0 2rem; }
         .backed-by-label { text-align:center;font-size:1rem;font-weight:600;letter-spacing:-0.01em;color:var(--gray-400);
@@ -570,6 +613,62 @@
 
         </div>
     </div>
+</section>
+
+<!-- ══ AGENT & TOOL STRIP — scrolling list of AI agents and tools ═════════ -->
+<section class="agent-strip" aria-labelledby="agent-strip-label">
+    <p class="agent-strip-label" id="agent-strip-label">Discovers and governs the AI agents and tools your teams already run</p>
+    <div class="agent-strip-viewport">
+        <div class="agent-strip-track">
+            <ul class="agent-strip-set" role="list">
+                <li class="as-item as-text"><span class="as-name">ChatGPT</span></li>
+                <li class="as-item" style="--brand:#D97757"><span class="as-icon" style="-webkit-mask-image:url(images/agents/claude.svg);mask-image:url(images/agents/claude.svg)"></span><span class="as-name">Claude</span></li>
+                <li class="as-item as-text"><span class="as-name">Microsoft Copilot</span></li>
+                <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(images/agents/githubcopilot.svg);mask-image:url(images/agents/githubcopilot.svg)"></span><span class="as-name">GitHub Copilot</span></li>
+                <li class="as-item" style="--brand:#8E75B2"><span class="as-icon" style="-webkit-mask-image:url(images/agents/googlegemini.svg);mask-image:url(images/agents/googlegemini.svg)"></span><span class="as-name">Gemini</span></li>
+                <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(images/agents/cursor.svg);mask-image:url(images/agents/cursor.svg)"></span><span class="as-name">Cursor</span></li>
+                <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(images/agents/windsurf.svg);mask-image:url(images/agents/windsurf.svg)"></span><span class="as-name">Windsurf</span></li>
+                <li class="as-item as-text"><span class="as-name">Agentforce</span></li>
+                <li class="as-item as-text"><span class="as-name">Glean</span></li>
+                <li class="as-item" style="--brand:#1FB8CD"><span class="as-icon" style="-webkit-mask-image:url(images/agents/perplexity.svg);mask-image:url(images/agents/perplexity.svg)"></span><span class="as-name">Perplexity</span></li>
+                <li class="as-item" style="--brand:#5786FE"><span class="as-icon" style="-webkit-mask-image:url(images/agents/deepseek.svg);mask-image:url(images/agents/deepseek.svg)"></span><span class="as-name">DeepSeek</span></li>
+                <li class="as-item" style="--brand:#FA520F"><span class="as-icon" style="-webkit-mask-image:url(images/agents/mistralai.svg);mask-image:url(images/agents/mistralai.svg)"></span><span class="as-name">Mistral AI</span></li>
+                <li class="as-item" style="--brand:#EA4B71"><span class="as-icon" style="-webkit-mask-image:url(images/agents/n8n.svg);mask-image:url(images/agents/n8n.svg)"></span><span class="as-name">n8n</span></li>
+                <li class="as-item" style="--brand:#FF4F00"><span class="as-icon" style="-webkit-mask-image:url(images/agents/zapier.svg);mask-image:url(images/agents/zapier.svg)"></span><span class="as-name">Zapier</span></li>
+                <li class="as-item" style="--brand:#6D00CC"><span class="as-icon" style="-webkit-mask-image:url(images/agents/make.svg);mask-image:url(images/agents/make.svg)"></span><span class="as-name">Make</span></li>
+                <li class="as-item as-dark-brand" style="--brand:#1C3C3C"><span class="as-icon" style="-webkit-mask-image:url(images/agents/langchain.svg);mask-image:url(images/agents/langchain.svg)"></span><span class="as-name">LangChain</span></li>
+                <li class="as-item" style="--brand:#FF5A50"><span class="as-icon" style="-webkit-mask-image:url(images/agents/crewai.svg);mask-image:url(images/agents/crewai.svg)"></span><span class="as-name">CrewAI</span></li>
+                <li class="as-item" style="--brand:#FF9D00"><span class="as-icon" style="-webkit-mask-image:url(images/agents/huggingface.svg);mask-image:url(images/agents/huggingface.svg)"></span><span class="as-name">Hugging Face</span></li>
+                <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(images/agents/ollama.svg);mask-image:url(images/agents/ollama.svg)"></span><span class="as-name">Ollama</span></li>
+                <li class="as-item" style="--brand:#FF3621"><span class="as-icon" style="-webkit-mask-image:url(images/agents/databricks.svg);mask-image:url(images/agents/databricks.svg)"></span><span class="as-name">Databricks</span></li>
+                <li class="as-item" style="--brand:#29B5E8"><span class="as-icon" style="-webkit-mask-image:url(images/agents/snowflake.svg);mask-image:url(images/agents/snowflake.svg)"></span><span class="as-name">Snowflake</span></li>
+            </ul>
+            <ul class="agent-strip-set" aria-hidden="true">
+                <li class="as-item as-text"><span class="as-name">ChatGPT</span></li>
+                <li class="as-item" style="--brand:#D97757"><span class="as-icon" style="-webkit-mask-image:url(images/agents/claude.svg);mask-image:url(images/agents/claude.svg)"></span><span class="as-name">Claude</span></li>
+                <li class="as-item as-text"><span class="as-name">Microsoft Copilot</span></li>
+                <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(images/agents/githubcopilot.svg);mask-image:url(images/agents/githubcopilot.svg)"></span><span class="as-name">GitHub Copilot</span></li>
+                <li class="as-item" style="--brand:#8E75B2"><span class="as-icon" style="-webkit-mask-image:url(images/agents/googlegemini.svg);mask-image:url(images/agents/googlegemini.svg)"></span><span class="as-name">Gemini</span></li>
+                <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(images/agents/cursor.svg);mask-image:url(images/agents/cursor.svg)"></span><span class="as-name">Cursor</span></li>
+                <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(images/agents/windsurf.svg);mask-image:url(images/agents/windsurf.svg)"></span><span class="as-name">Windsurf</span></li>
+                <li class="as-item as-text"><span class="as-name">Agentforce</span></li>
+                <li class="as-item as-text"><span class="as-name">Glean</span></li>
+                <li class="as-item" style="--brand:#1FB8CD"><span class="as-icon" style="-webkit-mask-image:url(images/agents/perplexity.svg);mask-image:url(images/agents/perplexity.svg)"></span><span class="as-name">Perplexity</span></li>
+                <li class="as-item" style="--brand:#5786FE"><span class="as-icon" style="-webkit-mask-image:url(images/agents/deepseek.svg);mask-image:url(images/agents/deepseek.svg)"></span><span class="as-name">DeepSeek</span></li>
+                <li class="as-item" style="--brand:#FA520F"><span class="as-icon" style="-webkit-mask-image:url(images/agents/mistralai.svg);mask-image:url(images/agents/mistralai.svg)"></span><span class="as-name">Mistral AI</span></li>
+                <li class="as-item" style="--brand:#EA4B71"><span class="as-icon" style="-webkit-mask-image:url(images/agents/n8n.svg);mask-image:url(images/agents/n8n.svg)"></span><span class="as-name">n8n</span></li>
+                <li class="as-item" style="--brand:#FF4F00"><span class="as-icon" style="-webkit-mask-image:url(images/agents/zapier.svg);mask-image:url(images/agents/zapier.svg)"></span><span class="as-name">Zapier</span></li>
+                <li class="as-item" style="--brand:#6D00CC"><span class="as-icon" style="-webkit-mask-image:url(images/agents/make.svg);mask-image:url(images/agents/make.svg)"></span><span class="as-name">Make</span></li>
+                <li class="as-item as-dark-brand" style="--brand:#1C3C3C"><span class="as-icon" style="-webkit-mask-image:url(images/agents/langchain.svg);mask-image:url(images/agents/langchain.svg)"></span><span class="as-name">LangChain</span></li>
+                <li class="as-item" style="--brand:#FF5A50"><span class="as-icon" style="-webkit-mask-image:url(images/agents/crewai.svg);mask-image:url(images/agents/crewai.svg)"></span><span class="as-name">CrewAI</span></li>
+                <li class="as-item" style="--brand:#FF9D00"><span class="as-icon" style="-webkit-mask-image:url(images/agents/huggingface.svg);mask-image:url(images/agents/huggingface.svg)"></span><span class="as-name">Hugging Face</span></li>
+                <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(images/agents/ollama.svg);mask-image:url(images/agents/ollama.svg)"></span><span class="as-name">Ollama</span></li>
+                <li class="as-item" style="--brand:#FF3621"><span class="as-icon" style="-webkit-mask-image:url(images/agents/databricks.svg);mask-image:url(images/agents/databricks.svg)"></span><span class="as-name">Databricks</span></li>
+                <li class="as-item" style="--brand:#29B5E8"><span class="as-icon" style="-webkit-mask-image:url(images/agents/snowflake.svg);mask-image:url(images/agents/snowflake.svg)"></span><span class="as-name">Snowflake</span></li>
+            </ul>
+        </div>
+    </div>
+    <button class="agent-strip-toggle" type="button" aria-label="Pause the scrolling list of agents and tools"><i class="fa-solid fa-pause" aria-hidden="true"></i><span>Pause</span></button>
 </section>
 
 <!-- ══ PARTNER STRIP — partner/program badges ════════════════════════════ -->
@@ -1144,6 +1243,17 @@ document.addEventListener('DOMContentLoaded', () => {
         toggle.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const isOpen = dd.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(isOpen)); document.querySelectorAll('.dropdown').forEach(o => { if(o!==dd){o.classList.remove('open');const t=o.querySelector('.dropdown-toggle');if(t)t.setAttribute('aria-expanded','false');}}); });
     });
     document.addEventListener('click', () => document.querySelectorAll('.dropdown').forEach(dd => { dd.classList.remove('open'); const t=dd.querySelector('.dropdown-toggle');if(t)t.setAttribute('aria-expanded','false'); }));
+});
+
+//  Agent strip pause button (WCAG 2.2.2: moving content needs a way to stop it).
+document.querySelectorAll('.agent-strip-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const strip = btn.closest('.agent-strip');
+        const paused = strip.classList.toggle('is-paused');
+        btn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the scrolling list of agents and tools');
+        btn.querySelector('i').className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+        btn.querySelector('span').textContent = paused ? 'Play' : 'Pause';
+    });
 });
 
 //  Scroll reveal. Skipped entirely when the visitor asks for reduced motion —
