@@ -16,3 +16,6 @@ sentry-dev.html
 .claude/
 *.local
 local.config.*
+
+# Playwright MCP debug output (screenshots, console logs, page snapshots)
+.playwright-mcp/
