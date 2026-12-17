@@ -358,6 +358,35 @@
         .int-item:last-child{border-bottom:none;}
         .int-dot { width:6px; height:6px; border-radius:50%; background:var(--red); flex-shrink:0; }
 
+        /*  INTEGRATIONS — icon rows (forge.ai-style) + frameworks by region  */
+        .intx { border:1px solid var(--border); border-radius:16px; background:var(--surface-2); }
+        .intx-row { display:grid; grid-template-columns:190px 1fr; gap:1.5rem; align-items:center; padding:1.15rem 1.5rem; border-bottom:1px solid var(--border); }
+        .intx-row:last-child { border-bottom:0; }
+        .intx-label { margin:0; font-size:0.8125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray-400); display:flex; flex-direction:column; gap:2px; }
+        .intx-note { font-size:0.75rem; font-weight:600; text-transform:none; letter-spacing:0; color:var(--red); }
+        .intx-items { display:flex; flex-wrap:wrap; gap:0.5rem 1.5rem; margin:0; padding:0; list-style:none; }
+        .integrations-section .intx-item { display:inline-flex; align-items:center; gap:0.5rem; font-size:0.9375rem; font-weight:600; color:var(--white); white-space:nowrap; }
+        .intx-icon { width:18px; height:18px; flex:none; background-color:currentColor; opacity:.85;
+            -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center;
+            -webkit-mask-size:contain; mask-size:contain; transition:background-color .2s, opacity .2s; }
+        .intx-fa { width:18px; text-align:center; font-size:15px; opacity:.85; transition:color .2s, opacity .2s; }
+        .intx-item:hover .intx-icon { background-color:var(--brand, currentColor); opacity:1; }
+        .intx-item:hover .intx-fa { color:var(--brand, currentColor); opacity:1; }
+        .integrations-section .intx-more { color:var(--gray-400); font-weight:500; }
+        .intx-fw { margin-top:2.5rem; }
+        .intx-fw-title { font-size:0.8125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray-400); margin:0 0 1rem; display:flex; gap:.6rem; align-items:baseline; }
+        .intx-fw-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:0.75rem; }
+        .intx-fw-group { border:1px solid var(--border); border-radius:12px; background:var(--surface-2); padding:1rem 1.15rem; }
+        .intx-fw-region { display:flex; align-items:center; gap:0.45rem; font-size:0.8125rem; font-weight:700; color:var(--white); margin-bottom:0.65rem; }
+        .intx-flag { width:20px; height:15px; border-radius:2px; box-shadow:0 0 0 1px var(--border); }
+        .intx-chips { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0; padding:0; list-style:none; }
+        .integrations-section .intx-chip { font-size:0.75rem; font-weight:600; color:var(--gray-400); background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:0.25rem 0.7rem; }
+        .intx-fw-foot { margin:0.9rem 0 0; font-size:0.75rem; color:var(--text-3, var(--gray-400)); }
+        @media (max-width:768px) {
+            .intx-row { grid-template-columns:1fr; gap:0.75rem; padding:1rem 1.15rem; }
+            .intx-fw-grid { grid-template-columns:1fr; }
+        }
+
         /*  COMPLIANCE — INDUSTRY TABS  */
         .ind-tabs { display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin-bottom:2.25rem; }
         .ind-tab { background:var(--surface-2);border:1px solid var(--border);color:var(--gray-400);
@@ -524,6 +553,7 @@
         /* LIVE CAPABILITIES — four real captures, alternating text/media rows */
         /* ── Delegation strip (pillars section) ── */
         .deleg { margin:3.5rem 0 0; }
+        .pillars .agent-strip { border-bottom:0; padding:3rem 0 0; } /* sits inside the Platform section, under the pillars grid */
         .deleg-head { font-family:var(--mono); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase;
                       color:var(--text-3); text-align:center; margin-bottom:1.25rem; }
         .deleg-strip { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:1.75rem; }
@@ -1004,6 +1034,43 @@
         .faq-answer a { color:var(--red); }
         @media(max-width:900px){ .faq-grid{grid-template-columns:1fr;gap:2.25rem;} .faq-answer{padding-right:0;} }
 
+        /* AGENT & TOOL STRIP (below hero) */
+        .agent-strip { --as-ink:#E5E7EB; --as-label:#9CA3AF; --as-rest:0.55; --as-gap:56px; --as-duration:60s;
+            display:flex;flex-direction:column;align-items:center;gap:22px;padding:32px 0 28px;border-bottom:1px solid var(--border); }
+        [data-theme="light"] .agent-strip { --as-ink:#0A0A0A; --as-label:#4B5563; --as-rest:0.65; }
+        .agent-strip-label { margin:0;padding:0 24px;text-align:center;font:600 16px/1.4 Inter,-apple-system,sans-serif;letter-spacing:-0.01em;color:var(--as-label); }
+        .agent-strip-viewport { width:100%;max-width:1136px;overflow:hidden; /* line up with the hero cards (.container 1200px minus 2rem padding each side) */
+            -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+                    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+        .agent-strip-track { display:flex;width:max-content;animation:agentStripScroll var(--as-duration) linear infinite;will-change:transform; }
+        .agent-strip-viewport:hover .agent-strip-track { animation-play-state:paused; }
+        .agent-strip-set { display:flex;align-items:center;margin:0;padding:0;list-style:none; }
+        .agent-strip .as-item { display:flex;align-items:center;gap:8px;flex:none;margin-inline-end:var(--as-gap);height:28px;
+            color:var(--as-ink);opacity:var(--as-rest);white-space:nowrap;transition:opacity .25s ease; }
+        .as-item:hover { opacity:1; }
+        .as-icon { width:22px;height:22px;flex:none;background-color:currentColor;
+            -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+            -webkit-mask-size:contain;mask-size:contain;transition:background-color .25s ease; }
+        .as-item:hover .as-icon { background-color:var(--brand,currentColor); }
+        /* LangChain's brand green disappears on the dark ground: keep the logo colour there */
+        :root:not([data-theme="light"]) .as-dark-brand { --brand:currentColor; }
+        .as-name { font:600 17px/1 Inter,-apple-system,sans-serif;letter-spacing:-0.02em; }
+        .as-text .as-name { font-size:18px;letter-spacing:-0.03em; }
+        @keyframes agentStripScroll { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
+        @media (max-width:640px) {
+            .agent-strip { --as-gap:36px; --as-duration:45s; gap:16px; padding:24px 0 22px; }
+            .agent-strip-label { font-size:14px; }
+            .as-name { font-size:15px; }
+            .as-text .as-name { font-size:16px; }
+            .as-icon { width:19px;height:19px; }
+        }
+        /* No motion: one still, wrapped list */
+        @media (prefers-reduced-motion: reduce) {
+            .agent-strip-track { animation:none;width:100%;justify-content:center; }
+            .agent-strip-set[aria-hidden="true"] { display:none; }
+            .agent-strip-set { flex-wrap:wrap;justify-content:center;row-gap:18px;padding:0 24px; }
+            .agent-strip-viewport { -webkit-mask-image:none;mask-image:none; }
+        }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3SNRHD3G91"></script>
 <script>
@@ -1144,7 +1211,7 @@
             </div>
             <div class="hero-stats fade-in delay-4">
                 <!-- Counts verified against core_engine: _SEED_PROVIDERS (116),
-                     compliance.py FRAMEWORKS (22), forge-codebook.yaml event_types (22),
+                     compliance.py FRAMEWORKS (22), forge-codebook.yaml event_types (25, incl. the 3 cost events added 2026-11-23),
                      /siem/supported platforms (17). DLP/threat-signature counts are
                      deliberately not shown as a stat here — see "configurable DLP engine"
                      language elsewhere on this page and forge-context.md §31. -->
@@ -1153,11 +1220,11 @@
                     <div class="stat-label">AI providers tracked</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-num">21</div>
+                    <div class="stat-num">22</div>
                     <div class="stat-label">Compliance frameworks</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-num">22</div>
+                    <div class="stat-num">25</div>
                     <div class="stat-label">Event types tracked</div>
                 </div>
                 <div class="stat">
@@ -1291,6 +1358,61 @@
                 <div class="pillar-glow"></div>
             </div>
         </div>
+
+        <!-- ══ AGENT & TOOL STRIP — scrolling list of AI agents and tools ═════════ -->
+        <section class="agent-strip" aria-labelledby="agent-strip-label">
+            <p class="agent-strip-label" id="agent-strip-label">Discovers and governs the AI agents and tools your teams already run</p>
+            <div class="agent-strip-viewport">
+                <div class="agent-strip-track">
+                    <ul class="agent-strip-set" role="list">
+                        <li class="as-item as-text"><span class="as-name">ChatGPT</span></li>
+                        <li class="as-item" style="--brand:#D97757"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/claude.svg);mask-image:url(../images/agents/claude.svg)"></span><span class="as-name">Claude</span></li>
+                        <li class="as-item as-text"><span class="as-name">Microsoft Copilot</span></li>
+                        <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/githubcopilot.svg);mask-image:url(../images/agents/githubcopilot.svg)"></span><span class="as-name">GitHub Copilot</span></li>
+                        <li class="as-item" style="--brand:#8E75B2"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/googlegemini.svg);mask-image:url(../images/agents/googlegemini.svg)"></span><span class="as-name">Gemini</span></li>
+                        <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/cursor.svg);mask-image:url(../images/agents/cursor.svg)"></span><span class="as-name">Cursor</span></li>
+                        <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/windsurf.svg);mask-image:url(../images/agents/windsurf.svg)"></span><span class="as-name">Windsurf</span></li>
+                        <li class="as-item as-text"><span class="as-name">Agentforce</span></li>
+                        <li class="as-item as-text"><span class="as-name">Glean</span></li>
+                        <li class="as-item" style="--brand:#1FB8CD"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/perplexity.svg);mask-image:url(../images/agents/perplexity.svg)"></span><span class="as-name">Perplexity</span></li>
+                        <li class="as-item" style="--brand:#5786FE"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/deepseek.svg);mask-image:url(../images/agents/deepseek.svg)"></span><span class="as-name">DeepSeek</span></li>
+                        <li class="as-item" style="--brand:#FA520F"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/mistralai.svg);mask-image:url(../images/agents/mistralai.svg)"></span><span class="as-name">Mistral AI</span></li>
+                        <li class="as-item" style="--brand:#EA4B71"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/n8n.svg);mask-image:url(../images/agents/n8n.svg)"></span><span class="as-name">n8n</span></li>
+                        <li class="as-item" style="--brand:#FF4F00"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/zapier.svg);mask-image:url(../images/agents/zapier.svg)"></span><span class="as-name">Zapier</span></li>
+                        <li class="as-item" style="--brand:#6D00CC"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/make.svg);mask-image:url(../images/agents/make.svg)"></span><span class="as-name">Make</span></li>
+                        <li class="as-item as-dark-brand" style="--brand:#1C3C3C"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/langchain.svg);mask-image:url(../images/agents/langchain.svg)"></span><span class="as-name">LangChain</span></li>
+                        <li class="as-item" style="--brand:#FF5A50"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/crewai.svg);mask-image:url(../images/agents/crewai.svg)"></span><span class="as-name">CrewAI</span></li>
+                        <li class="as-item" style="--brand:#FF9D00"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/huggingface.svg);mask-image:url(../images/agents/huggingface.svg)"></span><span class="as-name">Hugging Face</span></li>
+                        <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/ollama.svg);mask-image:url(../images/agents/ollama.svg)"></span><span class="as-name">Ollama</span></li>
+                        <li class="as-item" style="--brand:#FF3621"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/databricks.svg);mask-image:url(../images/agents/databricks.svg)"></span><span class="as-name">Databricks</span></li>
+                        <li class="as-item" style="--brand:#29B5E8"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/snowflake.svg);mask-image:url(../images/agents/snowflake.svg)"></span><span class="as-name">Snowflake</span></li>
+                    </ul>
+                    <ul class="agent-strip-set" aria-hidden="true">
+                        <li class="as-item as-text"><span class="as-name">ChatGPT</span></li>
+                        <li class="as-item" style="--brand:#D97757"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/claude.svg);mask-image:url(../images/agents/claude.svg)"></span><span class="as-name">Claude</span></li>
+                        <li class="as-item as-text"><span class="as-name">Microsoft Copilot</span></li>
+                        <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/githubcopilot.svg);mask-image:url(../images/agents/githubcopilot.svg)"></span><span class="as-name">GitHub Copilot</span></li>
+                        <li class="as-item" style="--brand:#8E75B2"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/googlegemini.svg);mask-image:url(../images/agents/googlegemini.svg)"></span><span class="as-name">Gemini</span></li>
+                        <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/cursor.svg);mask-image:url(../images/agents/cursor.svg)"></span><span class="as-name">Cursor</span></li>
+                        <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/windsurf.svg);mask-image:url(../images/agents/windsurf.svg)"></span><span class="as-name">Windsurf</span></li>
+                        <li class="as-item as-text"><span class="as-name">Agentforce</span></li>
+                        <li class="as-item as-text"><span class="as-name">Glean</span></li>
+                        <li class="as-item" style="--brand:#1FB8CD"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/perplexity.svg);mask-image:url(../images/agents/perplexity.svg)"></span><span class="as-name">Perplexity</span></li>
+                        <li class="as-item" style="--brand:#5786FE"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/deepseek.svg);mask-image:url(../images/agents/deepseek.svg)"></span><span class="as-name">DeepSeek</span></li>
+                        <li class="as-item" style="--brand:#FA520F"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/mistralai.svg);mask-image:url(../images/agents/mistralai.svg)"></span><span class="as-name">Mistral AI</span></li>
+                        <li class="as-item" style="--brand:#EA4B71"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/n8n.svg);mask-image:url(../images/agents/n8n.svg)"></span><span class="as-name">n8n</span></li>
+                        <li class="as-item" style="--brand:#FF4F00"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/zapier.svg);mask-image:url(../images/agents/zapier.svg)"></span><span class="as-name">Zapier</span></li>
+                        <li class="as-item" style="--brand:#6D00CC"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/make.svg);mask-image:url(../images/agents/make.svg)"></span><span class="as-name">Make</span></li>
+                        <li class="as-item as-dark-brand" style="--brand:#1C3C3C"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/langchain.svg);mask-image:url(../images/agents/langchain.svg)"></span><span class="as-name">LangChain</span></li>
+                        <li class="as-item" style="--brand:#FF5A50"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/crewai.svg);mask-image:url(../images/agents/crewai.svg)"></span><span class="as-name">CrewAI</span></li>
+                        <li class="as-item" style="--brand:#FF9D00"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/huggingface.svg);mask-image:url(../images/agents/huggingface.svg)"></span><span class="as-name">Hugging Face</span></li>
+                        <li class="as-item"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/ollama.svg);mask-image:url(../images/agents/ollama.svg)"></span><span class="as-name">Ollama</span></li>
+                        <li class="as-item" style="--brand:#FF3621"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/databricks.svg);mask-image:url(../images/agents/databricks.svg)"></span><span class="as-name">Databricks</span></li>
+                        <li class="as-item" style="--brand:#29B5E8"><span class="as-icon" style="-webkit-mask-image:url(../images/agents/snowflake.svg);mask-image:url(../images/agents/snowflake.svg)"></span><span class="as-name">Snowflake</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
         <!-- Delegation strip: an illustrative chain built only from what the delegation
              panel below already shows (orchestrator, report-writer, email tool, external
@@ -1574,45 +1696,112 @@
         <div class="section-header">
             <div class="section-eyebrow">Integrations</div>
             <h2 class="section-title">Fits into your existing stack</h2>
-            <p class="section-sub">116 AI providers seeded. 17 SIEM platforms. Cloud discovery for AWS, GCP, and Azure. You don't rebuild your infrastructure — Privify slots into it.</p>
+            <p class="section-sub">You already have the tools. Privify FORGE sends its evidence into the SIEM, alerting and cloud platforms you run today, so you don't rebuild your infrastructure.</p>
         </div>
-        <div class="int-grid">
-            <div class="int-category">
-                <h4>AI providers</h4>
-                <div class="int-item"><div class="int-dot"></div>OpenAI / Azure OpenAI</div>
-                <div class="int-item"><div class="int-dot"></div>Anthropic</div>
-                <div class="int-item"><div class="int-dot"></div>Google Gemini / Vertex</div>
-                <div class="int-item"><div class="int-dot"></div>AWS Bedrock</div>
-                <div class="int-item"><div class="int-dot"></div>Ollama / vLLM / LM Studio</div>
-                <div class="int-item"><div class="int-dot"></div>+111 more providers</div>
+        <div class="intx">
+            <div class="intx-row">
+                <h3 class="intx-label">AI providers<span class="intx-note">116 tracked</span></h3>
+                <ul class="intx-items" role="list">
+                    <li class="intx-item" style="--brand:#10A37F"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/openai.svg);mask-image:url(../images/integrations/openai.svg)"></span><span>OpenAI</span></li>
+                    <li class="intx-item" style="--brand:#D97757"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/anthropic.svg);mask-image:url(../images/integrations/anthropic.svg)"></span><span>Anthropic</span></li>
+                    <li class="intx-item" style="--brand:#8E75B2"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/googlegemini.svg);mask-image:url(../images/integrations/googlegemini.svg)"></span><span>Google Gemini</span></li>
+                    <li class="intx-item" style="--brand:#FF9900"><i class="intx-fa fa-brands fa-aws" aria-hidden="true"></i><span>AWS Bedrock</span></li>
+                    <li class="intx-item" style="--brand:#0078D4"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/azure.svg);mask-image:url(../images/integrations/azure.svg)"></span><span>Azure OpenAI</span></li>
+                    <li class="intx-item" style="--brand:#FA520F"><span class="intx-icon" style="-webkit-mask-image:url(../images/agents/mistralai.svg);mask-image:url(../images/agents/mistralai.svg)"></span><span>Mistral AI</span></li>
+                    <li class="intx-item" style="--brand:#5786FE"><span class="intx-icon" style="-webkit-mask-image:url(../images/agents/deepseek.svg);mask-image:url(../images/agents/deepseek.svg)"></span><span>DeepSeek</span></li>
+                    <li class="intx-item"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/ollama.svg);mask-image:url(../images/integrations/ollama.svg)"></span><span>Ollama</span></li>
+                    <li class="intx-item intx-more">+108 more</li>
+                </ul>
             </div>
-            <div class="int-category">
-                <h4>SIEM & Security</h4>
-                <div class="int-item"><div class="int-dot"></div>Splunk (CEF / HEC)</div>
-                <div class="int-item"><div class="int-dot"></div>Microsoft Sentinel</div>
-                <div class="int-item"><div class="int-dot"></div>IBM QRadar (LEEF)</div>
-                <div class="int-item"><div class="int-dot"></div>Elastic SIEM (ECS)</div>
-                <div class="int-item"><div class="int-dot"></div>Datadog / CrowdStrike</div>
-                <div class="int-item"><div class="int-dot"></div>STIX 2.1 threat intel</div>
+            <div class="intx-row">
+                <h3 class="intx-label">SIEM<span class="intx-note">9 platforms</span></h3>
+                <ul class="intx-items" role="list">
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-angle-right" aria-hidden="true"></i><span>Splunk</span></li>
+                    <li class="intx-item" style="--brand:#0078D4"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/azure.svg);mask-image:url(../images/integrations/azure.svg)"></span><span>Microsoft Sentinel</span></li>
+                    <li class="intx-item" style="--brand:#00BFB3"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/elastic.svg);mask-image:url(../images/integrations/elastic.svg)"></span><span>Elastic</span></li>
+                    <li class="intx-item" style="--brand:#0F62FE"><i class="intx-fa fa-solid fa-satellite-dish" aria-hidden="true"></i><span>IBM QRadar</span></li>
+                    <li class="intx-item" style="--brand:#4285F4"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/googlechronicle.svg);mask-image:url(../images/integrations/googlechronicle.svg)"></span><span>Google SecOps (Chronicle)</span></li>
+                    <li class="intx-item" style="--brand:#FC0000"><i class="intx-fa fa-solid fa-shield-halved" aria-hidden="true"></i><span>CrowdStrike Falcon</span></li>
+                    <li class="intx-item" style="--brand:#632CA6"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/datadog.svg);mask-image:url(../images/integrations/datadog.svg)"></span><span>Datadog</span></li>
+                    <li class="intx-item" style="--brand:#4B6BFB"><i class="intx-fa fa-solid fa-chart-area" aria-hidden="true"></i><span>Sumo Logic</span></li>
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-eye" aria-hidden="true"></i><span>ArcSight (OpenText)</span></li>
+                </ul>
             </div>
-            <div class="int-category">
-                <h4>Cloud platforms</h4>
-                <div class="int-item"><div class="int-dot"></div>AWS (ECS, Lambda, Bedrock)</div>
-                <div class="int-item"><div class="int-dot"></div>GCP (Vertex, Cloud Run)</div>
-                <div class="int-item"><div class="int-dot"></div>Azure (OpenAI, AKS, Functions)</div>
-                <div class="int-item"><div class="int-dot"></div>Kubernetes (EKS / GKE / AKS)</div>
-                <div class="int-item"><div class="int-dot"></div>Run:ai / NVIDIA workloads</div>
-                <div class="int-item"><div class="int-dot"></div>Serverless (Lambda, Cloud Run)</div>
+            <div class="intx-row">
+                <h3 class="intx-label">Alerting</h3>
+                <ul class="intx-items" role="list">
+                    <li class="intx-item" style="--brand:#E01E5A"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/slack.svg);mask-image:url(../images/integrations/slack.svg)"></span><span>Slack</span></li>
+                    <li class="intx-item" style="--brand:#6264A7"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/microsoft-teams.svg);mask-image:url(../images/integrations/microsoft-teams.svg)"></span><span>Microsoft Teams</span></li>
+                    <li class="intx-item" style="--brand:#06AC38"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/pagerduty.svg);mask-image:url(../images/integrations/pagerduty.svg)"></span><span>PagerDuty</span></li>
+                </ul>
             </div>
-            <div class="int-category">
-                <h4>Observability & ITSM</h4>
-                <div class="int-item"><div class="int-dot"></div>OpenTelemetry (OTLP)</div>
-                <div class="int-item"><div class="int-dot"></div>Langfuse</div>
-                <div class="int-item"><div class="int-dot"></div>Datadog / New Relic</div>
-                <div class="int-item"><div class="int-dot"></div>ServiceNow</div>
-                <div class="int-item"><div class="int-dot"></div>Jira</div>
-                <div class="int-item"><div class="int-dot"></div>Slack / PagerDuty / Teams</div>
+            <div class="intx-row">
+                <h3 class="intx-label">Open formats</h3>
+                <ul class="intx-items" role="list">
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-terminal" aria-hidden="true"></i><span>Syslog (RFC 5424)</span></li>
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-link" aria-hidden="true"></i><span>Signed webhooks</span></li>
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-file-code" aria-hidden="true"></i><span>CEF</span></li>
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-file-code" aria-hidden="true"></i><span>LEEF</span></li>
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-file-code" aria-hidden="true"></i><span>ECS</span></li>
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-file-code" aria-hidden="true"></i><span>STIX 2.1</span></li>
+                </ul>
             </div>
+            <div class="intx-row">
+                <h3 class="intx-label">Cloud platforms</h3>
+                <ul class="intx-items" role="list">
+                    <li class="intx-item" style="--brand:#FF9900"><i class="intx-fa fa-brands fa-aws" aria-hidden="true"></i><span>AWS</span></li>
+                    <li class="intx-item" style="--brand:#4285F4"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/googlecloud.svg);mask-image:url(../images/integrations/googlecloud.svg)"></span><span>Google Cloud</span></li>
+                    <li class="intx-item" style="--brand:#0078D4"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/azure.svg);mask-image:url(../images/integrations/azure.svg)"></span><span>Azure</span></li>
+                    <li class="intx-item" style="--brand:#326CE5"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/kubernetes.svg);mask-image:url(../images/integrations/kubernetes.svg)"></span><span>Kubernetes</span></li>
+                    <li class="intx-item" style="--brand:#76B900"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/nvidia.svg);mask-image:url(../images/integrations/nvidia.svg)"></span><span>NVIDIA Run:ai</span></li>
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-bolt" aria-hidden="true"></i><span>Serverless</span></li>
+                </ul>
+            </div>
+            <div class="intx-row">
+                <h3 class="intx-label">Observability &amp; ITSM</h3>
+                <ul class="intx-items" role="list">
+                    <li class="intx-item" style="--brand:#F5A800"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/opentelemetry.svg);mask-image:url(../images/integrations/opentelemetry.svg)"></span><span>OpenTelemetry</span></li>
+                    <li class="intx-item"><i class="intx-fa fa-solid fa-chart-line" aria-hidden="true"></i><span>Langfuse</span></li>
+                    <li class="intx-item" style="--brand:#632CA6"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/datadog.svg);mask-image:url(../images/integrations/datadog.svg)"></span><span>Datadog</span></li>
+                    <li class="intx-item" style="--brand:#1CE783"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/newrelic.svg);mask-image:url(../images/integrations/newrelic.svg)"></span><span>New Relic</span></li>
+                    <li class="intx-item" style="--brand:#62D84E"><i class="intx-fa fa-solid fa-ticket" aria-hidden="true"></i><span>ServiceNow</span></li>
+                    <li class="intx-item" style="--brand:#0052CC"><span class="intx-icon" style="-webkit-mask-image:url(../images/integrations/jira.svg);mask-image:url(../images/integrations/jira.svg)"></span><span>Jira</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="intx-fw">
+            <h3 class="intx-fw-title">Compliance frameworks mapped<span class="intx-note">22</span></h3>
+            <div class="intx-fw-grid">
+                <div class="intx-fw-group">
+                    <div class="intx-fw-region"><i class="intx-fa fa-solid fa-globe" aria-hidden="true"></i><span>Global</span></div>
+                    <ul class="intx-chips" role="list"><li class="intx-chip">ISO 42001</li><li class="intx-chip">SOC 2</li><li class="intx-chip">PCI DSS</li></ul>
+                </div>
+                <div class="intx-fw-group">
+                    <div class="intx-fw-region"><img class="intx-flag" src="../images/flags/us.svg" alt="" width="20" height="15" loading="lazy"><span>United States</span></div>
+                    <ul class="intx-chips" role="list"><li class="intx-chip">HIPAA</li><li class="intx-chip">CCPA / CPRA</li><li class="intx-chip">NIST AI RMF</li><li class="intx-chip">NYDFS 500</li><li class="intx-chip">GLBA</li><li class="intx-chip">SR 11-7</li><li class="intx-chip">FINRA AI</li><li class="intx-chip">Colorado AI Act</li><li class="intx-chip">CA SB 53</li></ul>
+                </div>
+                <div class="intx-fw-group">
+                    <div class="intx-fw-region"><img class="intx-flag" src="../images/flags/eu.svg" alt="" width="20" height="15" loading="lazy"><span>European Union</span></div>
+                    <ul class="intx-chips" role="list"><li class="intx-chip">GDPR</li><li class="intx-chip">EU AI Act</li><li class="intx-chip">DSA</li><li class="intx-chip">DORA</li></ul>
+                </div>
+                <div class="intx-fw-group">
+                    <div class="intx-fw-region"><img class="intx-flag" src="../images/flags/in.svg" alt="" width="20" height="15" loading="lazy"><span>India</span></div>
+                    <ul class="intx-chips" role="list"><li class="intx-chip">DPDP Act</li></ul>
+                </div>
+                <div class="intx-fw-group">
+                    <div class="intx-fw-region"><img class="intx-flag" src="../images/flags/sg.svg" alt="" width="20" height="15" loading="lazy"><img class="intx-flag" src="../images/flags/th.svg" alt="" width="20" height="15" loading="lazy"><span>Singapore &amp; Thailand</span></div>
+                    <ul class="intx-chips" role="list"><li class="intx-chip">PDPA</li></ul>
+                </div>
+                <div class="intx-fw-group">
+                    <div class="intx-fw-region"><img class="intx-flag" src="../images/flags/ca.svg" alt="" width="20" height="15" loading="lazy"><span>Canada</span></div>
+                    <ul class="intx-chips" role="list"><li class="intx-chip">PIPEDA</li></ul>
+                </div>
+                <div class="intx-fw-group">
+                    <div class="intx-fw-region"><img class="intx-flag" src="../images/flags/ae.svg" alt="" width="20" height="15" loading="lazy"><span>United Arab Emirates</span></div>
+                    <ul class="intx-chips" role="list"><li class="intx-chip">DIFC Reg 10</li><li class="intx-chip">ADGM DPR</li><li class="intx-chip">UAE PDPL</li></ul>
+                </div>
+            </div>
+            <p class="intx-fw-foot">Privify FORGE maps its evidence to these frameworks. It does not certify your compliance with them.</p>
         </div>
     </div>
 </section>
